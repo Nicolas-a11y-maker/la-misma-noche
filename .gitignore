@@ -1,0 +1,5 @@
+# La llave de firma nunca se sube: este repositorio es público.
+android/clave/
+android/out/
+version-1/
+__pycache__/

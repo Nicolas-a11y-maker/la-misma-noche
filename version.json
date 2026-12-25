@@ -1,0 +1,8 @@
+{
+  "code": 1,
+  "name": "1.0",
+  "appMinima": 1,
+  "zip": "versiones/juego-1.zip",
+  "sha256": "7ba033d77fc2d1c45ff28f10e3ab364b4d049d7ec478dd6bdefb8ea061a0d354",
+  "notas": "Primera versión en app: el faro completo, con cuaderno, visitas, averías, gato y seis finales."
+}

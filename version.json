@@ -1,8 +1,8 @@
 {
-  "code": 2,
-  "name": "1.1",
+  "code": 3,
+  "name": "1.2",
   "appMinima": 1,
-  "zip": "versiones/juego-2.zip",
-  "sha256": "871f12c6b9cab81b975abd43c3fe3f6d0b348a4b4f894bf3ab22f0f2bb7b26ae",
-  "notas": "Descifra mensajes, mueve las cosas con el dedo y oye voces nuevas que no se repiten."
+  "zip": "versiones/juego-3.zip",
+  "sha256": "89bf391a080b2a3a079ab36a4d94a7146f83d8599f4899ea3ef885caf29bbcaa",
+  "notas": "Sellos para estampar y una cabina entera para recorrer y tocar."
 }

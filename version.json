@@ -1,8 +1,8 @@
 {
-  "code": 3,
-  "name": "1.2",
+  "code": 4,
+  "name": "2.0",
   "appMinima": 1,
-  "zip": "versiones/juego-3.zip",
-  "sha256": "89bf391a080b2a3a079ab36a4d94a7146f83d8599f4899ea3ef885caf29bbcaa",
-  "notas": "Sellos para estampar y una cabina entera para recorrer y tocar."
+  "zip": "versiones/juego-4.zip",
+  "sha256": "00381cdadad02f881500dec5506ef63d93bd374f8ca1aa584ed5fd396a4cccb0",
+  "notas": "Juego nuevo: puesto de escucha. Sintoniza, descifra con rotores, cruza los datos y sella: aprobar, rechazar o ignorar."
 }

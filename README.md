@@ -1,6 +1,6 @@
 # La misma noche
 
-Juego de misterio en pixel art. Una sola noche de tormenta vivida desde cinco puestos. Por ahora se juega el primero: el faro.
+Juego de misterio en pixel art. Eres quien opera un puesto de escucha en una noche de tormenta: sintonizas, descifras, cruzas los datos y sellas cada mensaje: aprobar, rechazar o ignorar.
 
 **Instalar en Android:** descarga [LaMismaNoche.apk](https://raw.githubusercontent.com/Nicolas-a11y-maker/la-misma-noche/main/LaMismaNoche.apk) y ábrelo. Después el juego se actualiza desde su propio menú, sin perder la partida. Este repositorio debe seguir siendo público para que eso funcione.
 

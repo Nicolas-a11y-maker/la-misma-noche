@@ -1,8 +1,8 @@
 {
-  "code": 1,
-  "name": "1.0",
+  "code": 2,
+  "name": "1.1",
   "appMinima": 1,
-  "zip": "versiones/juego-1.zip",
-  "sha256": "7ba033d77fc2d1c45ff28f10e3ab364b4d049d7ec478dd6bdefb8ea061a0d354",
-  "notas": "Primera versión en app: el faro completo, con cuaderno, visitas, averías, gato y seis finales."
+  "zip": "versiones/juego-2.zip",
+  "sha256": "871f12c6b9cab81b975abd43c3fe3f6d0b348a4b4f894bf3ab22f0f2bb7b26ae",
+  "notas": "Descifra mensajes, mueve las cosas con el dedo y oye voces nuevas que no se repiten."
 }

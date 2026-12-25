@@ -2,7 +2,10 @@
 import sys,json,subprocess,base64,numpy as np,sherpa_onnx as so
 K=sys.argv[1].rstrip('/')+'/'
 QUIEN=dict(n=(9,.92,''),e=(6,.82,''),c=(1,.95,',highpass=f=420,lowpass=f=3000'),m=(4,.8,',highpass=f=380,lowpass=f=3000')) # narrador, Elías, central y la mujer (por teléfono)
-c=so.OfflineTtsConfig(model=so.OfflineTtsModelConfig(supertonic=so.OfflineTtsSupertonicModelConfig(duration_predictor=K+'duration_predictor.int8.onnx',text_encoder=K+'text_encoder.int8.onnx',vector_estimator=K+'vector_estimator.int8.onnx',vocoder=K+'vocoder.int8.onnx',tts_json=K+'tts.json',unicode_indexer=K+'unicode_indexer.bin',voice_style=K+'voice.bin'),num_threads=4))
+RADIO=',highpass=f=350,lowpass=f=3200,acrusher=bits=9:mix=.25'
+QUIEN.update({f'r{i}':(i,v,RADIO) for i,v in enumerate([1.05,1,1.1,.98,1.02,.95,1.05,1,.97,1.08])}) # marineros: 0-4 mujeres, 5-9 hombres
+QUIEN.update(raro=(5,.72,RADIO+',aecho=.8:.6:90|170:.4|.25'),lucia=(0,.95,',asetrate=44100*1.16,aresample=44100'),senora=(3,.82,',asetrate=44100*.94,aresample=44100'),ladron=(7,1.05,',asetrate=44100*.92,aresample=44100'),musico=(8,.95,''),mojado=(5,.72,',aecho=.8:.6:90|170:.35|.2')) # visitas
+c=so.OfflineTtsConfig(model=so.OfflineTtsModelConfig(supertonic=so.OfflineTtsSupertonicModelConfig(duration_predictor=K+'duration_predictor.int8.onnx',text_encoder=K+'text_encoder.int8.onnx',vector_estimator=K+'vector_estimator.int8.onnx',vocoder=K+'vocoder.int8.onnx',tts_json=K+'tts.json',unicode_indexer=K+'unicode_indexer.bin',voice_style=K+'voice.bin'),num_threads=1))
 M=so.OfflineTts(c)
 CADENA='highpass=f=60,equalizer=f=170:t=q:w=1:g=1.5,equalizer=f=3000:t=q:w=1.2:g=1.5,acompressor=threshold=-22dB:ratio=2.2:attack=12:release=180'
 def graba(t,q):

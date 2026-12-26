@@ -1,8 +1,8 @@
 {
-  "code": 6,
-  "name": "3.0",
+  "code": 7,
+  "name": "3.1",
   "appMinima": 1,
-  "zip": "versiones/juego-6.zip",
-  "sha256": "6f8ae9227f8451bb46be958ad56400ac2415fbedb8ce0f7b30f93aee8ff93af1",
-  "notas": "Juego nuevo: el SUB 227. Máquina OBSCURA M3, papeles, sellos y tres finales."
+  "zip": "versiones/juego-7.zip",
+  "sha256": "8c4e34e2d71e174e2682d269b93541488dea5815275e2e7f787984cbe71df446",
+  "notas": "Siete días, cables, visor, papel roto, un traidor a bordo, ocho finales y modo infinito."
 }

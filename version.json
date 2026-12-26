@@ -1,8 +1,8 @@
 {
-  "code": 5,
-  "name": "2.1",
+  "code": 6,
+  "name": "3.0",
   "appMinima": 1,
-  "zip": "versiones/juego-5.zip",
-  "sha256": "e2e0b767fad1ae3db5354d9191a433c9c6d81597b1cc5c29487f23b68adca96b",
-  "notas": "Te buscan por radio, órdenes falsas, mensajes repetidos, clima, radar, mejoras y pared de pistas."
+  "zip": "versiones/juego-6.zip",
+  "sha256": "6f8ae9227f8451bb46be958ad56400ac2415fbedb8ce0f7b30f93aee8ff93af1",
+  "notas": "Juego nuevo: el SUB 227. Máquina OBSCURA M3, papeles, sellos y tres finales."
 }

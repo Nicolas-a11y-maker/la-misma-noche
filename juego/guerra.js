@@ -14,8 +14,8 @@ const parte0=v=>{const n=(x,b)=>Number.isInteger(x)?clamp(x,0,b):0;return{g:n(v?
 
 /* ---------- El plazo: la ventana para hacer el trabajo ---------- */
 const MINUTO={orden:170,sintonia:80,morse:70,combate:110,averia:80,fuego:45,trato:40,contra:45};
-const plazo=()=>Math.round((40+plan(S.n,S.d).reduce((s,t)=>s+MINUTO[t],0))*(rige('apuro')?.75:1)),hora=s=>(s=Math.ceil(s),(s/60|0)+':'+String(s%60).padStart(2,'0'));
-const corre=()=>S.mode=='juego'&&S.tut==null&&!S.inf&&S.b.reloj>0&&(S.st=='sub'&&S.k>0&&tarea()!='base'||S.st=='mesa');
+const plazo=()=>Math.round((40+(S.d?0:240)+plan(S.n,S.d).reduce((s,t)=>s+MINUTO[t],0))*(rige('apuro')?.75:1)),hora=s=>(s=Math.ceil(s),(s/60|0)+':'+String(s%60).padStart(2,'0'));
+const corre=()=>S.mode=='juego'&&S.tut==null&&!acto&&!S.inf&&S.b.reloj>0&&(S.st=='sub'&&S.k>0&&tarea()!='base'||S.st=='mesa');
 function pasoReloj(dt){if(!corre()||!$('cuadro').hidden)return;const o=S.b.reloj;S.b.reloj=Math.max(0,o-dt);for(const s of[60,20])if(o>s&&S.b.reloj<=s){marca(s==60?'QUEDA UN MINUTO':'QUEDAN 20 SEGUNDOS');tagT=2;snd.sirena(0)}if(!S.b.reloj){S.b.p.t=1;S.e.alerta=Math.min(92,S.e.alerta+22);suma('moral',-6);snd.grave();marca('SE ACABO EL TIEMPO');tagT=2.4;pone('Llegamos tarde. Ya nos buscan.',3,'mal')}}
 const drawReloj=(x,y)=>{if(!(S.b.reloj>0)||!corre()&&S.st!='ev'&&S.st!='llega')return;const t=hora(S.b.reloj),m=S.b.reloj<30;R(x,y,tw(t)+7,11,m&&T%.6<.3?'#c8385a':'#0d0916b0');txt(t,x+4,y+2,m?'#fff0e0':'#ffc27a')};
 
@@ -29,7 +29,7 @@ let cad=0;function cadena(dt){const b=S.b;if(!b.rota.length||b.rota.length>2||b.
 function herida(){const b=S.b;golpeT=T;if(S.tut!=null)return;b.p.g++;b.cic=Math.min(9,b.cic+1);b.her=NOMBRES[(S.d+b.p.g)%3];if(b.preso==b.her)b.her=NOMBRES.find(n=>n!=b.preso)}
 
 /* ---------- El parte: qué pasó, quién desconfía, qué quedó dañado y qué cambia mañana ---------- */
-function parte(){const b=S.b,p=b.p,E=S.e,l=S.log.at(-1),bien=!l||l.s==DEBE[l.t],q=[];if(l)q.push(SELLADO[l.t+l.s]);const c=p.c&&CONTRA[S.d]?.o[p.c-1];b.desc=p.h?'PARDO':c?.[3]||(p.g?'RUIZ':'');if(b.preso==b.desc)b.desc='';
+function parte(){const b=S.b,p=b.p,E=S.e,l=S.log.at(-1),bien=bienHoy(S.d),q=[];S.turno=TURNO[corteDe(E)];if(l)q.push(dichoSello(S.d));const c=p.c&&CONTRA[S.d]?.o[p.c-1];b.desc=p.h?'PARDO':c?.[3]||(p.g?'RUIZ':'');if(b.preso==b.desc)b.desc='';
  if(p.h)q.push('Hundiste un barco hospital y PARDO no lo olvida.');else if(c)q.push(c[2]);else q.push(!bien?'El comandante pidió tu expediente.':b.desc?'RUIZ dice que arriesgas el barco.':'La tripulación confía en ti.');
  const ro=b.rota.map(k=>SIST[k][0].toLowerCase()),d=[p.t&&'Llegaste tarde.',p.g&&`${b.her} salió herido y el casco lleva parche nuevo.`,ro.length&&'Sigue roto: '+ro.join(', ')+'.'].filter(Boolean);q.push(d.length?d.join(' '):'El barco volvió entero.');if(!p.g)b.her='';
  const r=[(p.t||!bien)&&'apuro',(E.alerta>55||p.g)&&'silencio',ro.length&&'repuestos',E.energia<45&&'luz',E.moral<45&&'doble',['premio','luz','silencio','doble','repuestos','premio','luz'][S.d],'premio','silencio'].filter(k=>k&&k!=b.regla);b.regla=r[0];if(S.d<DIAS.length-1)q.push('Mañana: '+REGLAS[b.regla]);b.p=parte0();b.reloj=0;return q.join(' ')}

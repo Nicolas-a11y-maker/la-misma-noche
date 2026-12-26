@@ -97,6 +97,7 @@ function drawSala(k,x,y,w,h,fx=GW/2){SALAS[k]??=layer(GW,GH,()=>pintaSala(k));co
  // averías: vapor, chispas, humo y agua
  vapor(M+(k=='maquinaria'?120:-196),100,k=='maquinaria'||q.agua?6:3,1,q.agua||roto('bomba')?.55:.2);if(k=='maquinaria'&&roto('motor')){vapor(M-120,GP-70,9,1,.75,'#4a4450');chorro(M-60,GP-64,16)}if(k=='artilleria'&&roto('tubos')){vapor(M+60,112,8,-1,.6);chorro(M+134,112,12)}if(q.oscuro||q.susto)chorro(M+[-90,120,30][ORDEN.indexOf(k)%3],58,14);if(q.fuego)vapor(M+60,GP,8,1,.5,'#4a3a44');
  if(q.agua||q.susto&&S.hits){if(!A)for(let i=0;i<90;i++){const u=(T*1.9+i/90)%1;R(M-128+u*34+(rnd(i)-.5)*(4+u*16),112+u*u*(GP-112),2,4,i%3?'#8fb4e8':'#dce8ff')}const L=8+q.agua*11;C.globalAlpha=.62;R(0,GP+4-L,GW,L+30,'#33489a');C.globalAlpha=1;for(let i=0;i<GW/9;i++)R(i*9+Math.sin(T+i)*3,GP+4-L+(Math.sin(T*3+i)>0?0:1),6,1,'#c8d8ff')}
+ if(k=='radio'&&S.b.a)chapa(M+150,104,2);
  // luz
  if(q.oscuro){noche??=layer(GW,GH);const G=noche.getContext('2d');G.globalCompositeOperation='source-over';G.clearRect(0,0,GW,GH);G.fillStyle='#05040ccc';G.fillRect(0,0,GW,GH);G.globalCompositeOperation='destination-out';for(const[a,b,d]of luces){const A=Math.sin(T*1.3+a)*14;const q=G.createLinearGradient(a,0,a+d*190,0);q.addColorStop(0,'#fff');q.addColorStop(1,'#0000');G.fillStyle=q;G.beginPath();G.moveTo(a,b);G.lineTo(a+d*190,b-54+A);G.lineTo(a+d*190,b+44+A);G.fill()}g=G;for(const[a,b]of luces)glow(a,b,34,'#fff',.9);for(const[,X]of gente(k,q))glow(X,GP-60,46,'#fff',.45);if(A)glow(A.yo,GP-60,70,'#fff',.8);g=v;C.drawImage(noche,0,0)}
  C.globalCompositeOperation='lighter';if(!q.oscuro)for(const a of[M-190,M,M+190])glow(a,48,95,q.alarma||q.susto?'#5a1424':'#7a5630',S.e.energia<30&&rnd(T*9|0)<.3?.2:.75);for(const[a,b,d]of luces)glow(a+d*8,b,20,'#ffe8b0',.8);if(q.fuego)glow(M+60,GP-20,120,'#ff6a20',.5+Math.sin(T*11)*.15);C.globalCompositeOperation='source-over';
@@ -106,16 +107,13 @@ function drawSala(k,x,y,w,h,fx=GW/2){SALAS[k]??=layer(GW,GH,()=>pintaSala(k));co
 /* ---------- Ver de cerca ---------- */
 let vista=null;
 const salaDe=(x,p)=>{const l=Object.entries(PUESTO).filter(([,v])=>v[1]==p).sort((a,b)=>Math.abs(a[1][0]-x)-Math.abs(b[1][0]-x));return l[0][0]};
-const lupa=(x,y,w,h)=>{const d=tecla(x,y,w,h-3,'#33283a',M[4],K),a=x+w/2-2,b=y+h/2-4+d;O(a,b,5,'#ffc27a');O(a,b,3,'#1c2a3a');Li(a+4,b+4,a+8,b+8,'#ffc27a');Li(a+5,b+4,a+9,b+8,'#ffc27a')};
 // quien habla se ve de cerca mientras responde
 function drawHabla(n){const k=S.b.preso==n?'bodega':S.b.g[n].d?'literas':OFICIO[n],p=gente(k).find(p=>p[0]==n);R(0,0,W,H,'#0d0916');const h=desk.land?H-BANDA:Math.min(GH,H*.46|0);drawSala(k,0,BANDA,W,h,clamp((p?.[1]??GW/2)+(desk.land?W*.24:0),W/2,GW-W/2))}
 // un golpe mientras manejas: un recuadro muestra a la gente sin quitarte los mandos
 function drawRecuadro(){const t=T-golpeT;if(S.st!='sub'||t<0||t>2.2||!$('cuadro').hidden)return;const w=desk.land?Math.max(84,Math.min(130,(W-360)/2-6)):W-8,h=desk.land?92:Math.min(80,H-316),u=clamp(t*8)*clamp((2.2-t)*8);if(h<46)return;const k=['timon','maquinaria','artilleria'][S.b.p.g%3],p=gente(k)[0],y=Math.round(H-(h+3)*u);R(1,y-2,w+4,h+4,K);R(2,y-1,w+2,h+2,'#c9b6cc');drawSala(k,3,y,w,h,p[1])}
 // En el escritorio: tocar un compartimento del 227 lo abre arriba
-const SALAR=['maquinaria','literas','radio','timon','artilleria'];
 function corte(s){vista={k:['timon','maquinaria','artilleria'][S.b.p.g%3],u:.6,fin:T+s};golpeT=T}
-function tocaMar(x,y){if(S.mode!='juego')return;if(S.hits){if(!vista||vista.k!='maquinaria')vista={k:'maquinaria',u:.6};vista.fin=T+1.6;return bombea()}if(vista){vista.fin=T;return snd.slide()}
- if(x<34&&y<28){vista={k:'radio',u:0,fin:1e9};return snd.slide()}
- const z=Math.max(zoom,sea.w/334,sea.h/206),vw=sea.w/z,vh=sea.h/z,X=clamp(view-vw/2,0,340-vw)+x/z-19,Y=clamp(98-vh/2,0,210-vh)+y/z-66,i=ROOM.findIndex(([a,b])=>X>=a-2&&X<=b+3);if(i<0||Y<14||Y>74)return;vista={k:SALAR[i],u:0,fin:1e9};snd.slide()}
+function tocaMar(x,y){if(S.mode!='juego'||S.st=='ev')return;const abre=k=>{vista={k,u:0,fin:1e9};snd.slide()};if(S.hits){if(!vista||vista.k!='maquinaria')vista={k:'maquinaria',u:.6};vista.fin=T+1.6;return bombea()}
+ const k=(!vista||desk.land)&&salaCorte(x,y);if(vista&&(!k||k==vista.k)){vista.fin=T;return snd.slide()}if(k)abre(k)}
 function pasoVista(dt){if(!vista)return;const s=T<vista.fin?1:-1;vista.u=clamp(vista.u+s*dt*5);if(s<0&&!vista.u||S.mode!='juego'||!['mesa','ev','llega'].includes(S.st))vista=null}
-function drawVista(jx,jy){if(!vista){if(S.mode=='juego'&&S.st=='mesa'&&!S.hits&&S.tut==null)lupa(2,2,26,20);if(S.mode=='juego')drawReloj(32,4);return}const u=vista.u*vista.u*(3-2*vista.u),w=sea.w*mix(.25,1,u)|0,h=sea.h*mix(.25,1,u)|0,x=(sea.w-w)>>1,y=(sea.h-h)>>1;R(x-1+jx,y-1+jy,w+2,h+2,K);drawSala(vista.k,x+jx,y+jy,w,h,vista.fin<1e9?gente(vista.k)[0]?.[1]:GW/2);drawReloj(4,4)}
+function drawVista(jx,jy){if(!vista){if(S.mode=='juego')drawReloj(4,4);return}const u=vista.u*vista.u*(3-2*vista.u),w=sea.w*mix(.25,1,u)|0,h=sea.h*mix(.25,1,u)|0,x=(sea.w-w)>>1,y=(sea.h-h)>>1;R(x-1+jx,y-1+jy,w+2,h+2,K);drawSala(vista.k,x+jx,y+jy,w,h,vista.fin<1e9?gente(vista.k)[0]?.[1]:GW/2);drawReloj(4,4)}

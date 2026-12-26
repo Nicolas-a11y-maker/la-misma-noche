@@ -13,7 +13,7 @@ def acento(p): # marca la sílaba fuerte, como dicta el español
 SUELTAS=('Dos dos siete, aquí','Quietos.','Aquí Mando. No','Mando al dos','Obedeciste')
 def ruso(t):
     tono=not t.startswith(SUELTAS)
-    for a,b in {'227':'dos dos siete','1942':'mil novecientos cuarenta y dos'}.items(): t=t.replace(a,b)
+    for a,b in {'227':'dos dos siete','1942':'mil novecientos cuarenta y dos','309':'tres cero nueve','41':'cuarenta y un' if '41 n' in t else 'cuarenta y uno','TRUE ECHO':'tru eco','DENIED':'denai'}.items(): t=t.replace(a,b)
     t=re.sub('[«»¡¿]','',t.lower());t=re.sub(r'\by\b','i',t)
     if tono: t=re.sub(r'[a-zñáéíóúü]+',lambda m:acento(m[0]),t)
     for a,b in SONIDOS: t=t.replace(a,b)
@@ -33,7 +33,7 @@ def ambiente(x,r,q,t):
             i=int(z.integers(a,n-b));m=int(r*(.05+z.random()*(.11 if q[0]=='s' else .04)));k[i:i+m]=.13;voz[i:i+m]=.12 if q[0]=='s' else .5
         k[:r//30]=.2;k[-b:]=.16*np.exp(-np.arange(b)/(r*.06));return y*voz+(liso(n,2)-liso(n,14)*.7)*k
     return x
-QUIEN.update(raro=(5,.72,RADIO+',aecho=.8:.6:90|170:.4|.25'),lucia=(0,.95,',asetrate=44100*1.16,aresample=44100'),senora=(3,.82,',asetrate=44100*.94,aresample=44100'),ladron=(7,1.05,',asetrate=44100*.92,aresample=44100'),musico=(8,.95,''),jefe=(8,.88,''),mojado=(5,.72,',aecho=.8:.6:90|170:.35|.2')) # visitas
+QUIEN.update(raro=(5,.72,RADIO+',aecho=.8:.6:90|170:.4|.25'),lucia=(0,.95,',asetrate=44100*1.16,aresample=44100'),senora=(3,.82,',asetrate=44100*.94,aresample=44100'),ladron=(7,1.05,',asetrate=44100*.92,aresample=44100'),musico=(8,.95,''),jefe=(8,.88,''),medina=(7,.9,''),abril=(0,.84,',highpass=f=700,aecho=.8:.6:60|130:.35|.2'),mojado=(5,.72,',aecho=.8:.6:90|170:.35|.2')) # visitas
 c=so.OfflineTtsConfig(model=so.OfflineTtsModelConfig(supertonic=so.OfflineTtsSupertonicModelConfig(duration_predictor=K+'duration_predictor.int8.onnx',text_encoder=K+'text_encoder.int8.onnx',vector_estimator=K+'vector_estimator.int8.onnx',vocoder=K+'vocoder.int8.onnx',tts_json=K+'tts.json',unicode_indexer=K+'unicode_indexer.bin',voice_style=K+'voice.bin'),num_threads=1))
 M=so.OfflineTts(c)
 CADENA='highpass=f=60,equalizer=f=170:t=q:w=1:g=1.5,equalizer=f=3000:t=q:w=1.2:g=1.5,acompressor=threshold=-22dB:ratio=2.2:attack=12:release=180'

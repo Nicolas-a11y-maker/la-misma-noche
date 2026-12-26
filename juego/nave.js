@@ -7,8 +7,8 @@ const OFICIO={RUIZ:'maquinaria',PARDO:'artilleria',LEIVA:'timon'},NOMBRES=Object
 const SIST={motor:['Motor','más rápido'],casco:['Casco','aguanta un golpe más'],tubos:['Tubos','recarga antes, 2 torpedos más'],bomba:['Bomba','saca el agua antes']},COSTO=[3,5,8];
 // Los trabajos de cada misión. Antes se navega hasta el punto; al final se vuelve a la base
 const PLAN0=[['orden','averia'],['sintonia','orden','combate'],['trato','morse','fuego','orden'],['combate','orden','averia'],['sintonia','trato','orden','combate'],['fuego','morse','orden','trato'],['combate','averia','orden']];
-// el choque de órdenes va siempre al final, así las partidas viejas no se corren
-function plan(n,d){const l=plan1(n,d);return d?[...l,'contra']:l}
+// el choque de órdenes va siempre al final; en la última misión, después queda solo el sello
+function plan(n,d){const l=plan1(n,d);return!d?l:d==6?[...l.filter(t=>t!='orden'),'contra','orden']:[...l,'contra']}
 function plan1(n,d){if(!n)return PLAN0[d];const{az,mez}=azar(n*61+d*19+5),l=mez(['sintonia','morse','combate','averia','fuego','trato']).slice(0,2+(az()*2|0));l.splice(az()*(l.length+1)|0,0,'orden');return l}
 const tarea=()=>['ida',...plan(S.n,S.d)][S.k]||'base',LLAMA={ida:['timon','Ve al TIMON. Salimos al punto.'],orden:['radio','Llegó una orden. Ve a la RADIO.'],sintonia:['radio','Hay una voz perdida. Ve a la RADIO.'],morse:['radio','Alguien manda morse. Ve a la RADIO.'],combate:['artilleria','¡Barcos arriba! Ve a ARTILLERIA.'],averia:['maquinaria','Algo se rompió. Ve a MAQUINARIA.'],contra:['radio','Dos mandos llaman a la vez. Ve a la RADIO.'],base:['timon','Misión cumplida. Ve al TIMON para volver a la base.']};
 const GRITO={combate:'¡Barcos arriba! ¡A los torpedos!',averia:'¡Jefe! ¡Se rompió una máquina!',fuego:'¡Fuego! ¡Fuego a bordo!',base:'Terminamos. Volvemos a la base.'};
@@ -21,13 +21,13 @@ const FIJO=['timon','combate','enciende']; // de aquí no se sale a la mitad
 const cans=()=>Object.fromEntries(NOMBRES.map(n=>[n,{c:15,d:0}]));
 // Barco nuevo, o el guardado con cada dato revisado
 function nuevoB(v){const n=(x,a,b,z)=>Number.isFinite(x)?clamp(x,a,b):z;v=v||{};const g=cans();for(const k of NOMBRES)g[k]={c:n(v.g?.[k]?.c,0,100,15),d:v.g?.[k]?.d?1:0};const niv={};for(const k in SIST)niv[k]=n(v.niv?.[k],0,3,0)|0;
- return{chat:n(v.chat,0,999,0)|0,torp:n(v.torp,0,20,6)|0,hund:n(v.hund,0,999,0)|0,nt:n(v.nt,0,99,0)|0,esc:n(v.esc,0,3,0)|0,niv,rota:(Array.isArray(v.rota)?v.rota:[]).filter(k=>k!='casco'&&SIST[k]),g,luego:(Array.isArray(v.luego)?v.luego:[]).filter(l=>l&&TRATOS[l.i]?.o[l.o]&&Number.isInteger(l.d)),atajo:v.atajo?1:0,aviso:v.aviso?1:0,cafe:v.cafe?1:0,preso:NOMBRES.includes(v.preso)?v.preso:'',cic:n(v.cic,0,9,1)|0,hos:n(v.hos,0,9,0)|0,hosv:v.hosv?1:0,desc:NOMBRES.includes(v.desc)?v.desc:'',her:NOMBRES.includes(v.her)?v.her:'',regla:REGLAS[v.regla]?v.regla:'',reloj:n(v.reloj,0,999,0),p:parte0(v.p)}}
+ return{chat:n(v.chat,0,999,0)|0,torp:n(v.torp,0,20,6)|0,hund:n(v.hund,0,999,0)|0,nt:n(v.nt,0,99,0)|0,esc:n(v.esc,0,3,0)|0,niv,rota:(Array.isArray(v.rota)?v.rota:[]).filter(k=>k!='casco'&&SIST[k]),g,luego:(Array.isArray(v.luego)?v.luego:[]).filter(l=>l&&TRATOS[l.i]?.o[l.o]&&Number.isInteger(l.d)),atajo:v.atajo?1:0,aviso:v.aviso?1:0,cafe:v.cafe?1:0,preso:NOMBRES.includes(v.preso)?v.preso:'',cic:n(v.cic,0,9,1)|0,hos:n(v.hos,0,9,0)|0,hosv:v.hosv?1:0,desc:NOMBRES.includes(v.desc)?v.desc:'',her:NOMBRES.includes(v.her)?v.her:'',regla:REGLAS[v.regla]?v.regla:'',reloj:n(v.reloj,0,999,0),m:n(v.m,0,2,0)|0,a:n(v.a,0,1,0)|0,car:n(v.car,0,2,0)|0,eco:n(v.eco,0,2,0)|0,tras:n(v.tras,0,2,0)|0,fi:n(v.fi,0,1,0)|0,p:parte0(v.p)}}
 const roto=k=>S.b.rota.includes(k),flojo=n=>S.b.preso==n||S.b.g[n].d||S.b.g[n].c>70||S.b.desc==n||S.b.her==n;
 
 /* ---------- La vida a bordo ---------- */
 let yo={x:90,p:0,m:1,a:0,esc:0},va2=null,manda=0,fg=null,nav=null,tb=null,rep=null,mo=null,di=null,esperaT=0,pul=0,chispa=[],hechoT=0;
 function comienza(){aBordoVa()?S.k?aBordo():informe():llegada()}
-function aBordo(){S.st='sub';S.pan=null;pow=motor=musica=0;red=0;tiltA=0;va2=null;manda=0;fg=null;ev=null;bombs=[];esperaT=1.2;S.av=0;if(!S.k){yo={x:300,p:0,m:1,a:0,esc:0}}calla();pone('',0);zones();
+function aBordo(){S.st='sub';S.pan=null;pow=motor=musica=0;red=0;tiltA=0;va2=null;manda=0;fg=null;ev=null;bombs=[];esperaT=1.2;S.av=0;if(!S.k){yo={x:300,p:0,m:1,a:0,esc:0}}calla();pone('',0);zones();/* partida vieja que ya había sellado la última */if(S.d==6&&S.k>=4&&S.log.length==7&&S.log[6].d==null)return fin(parte());
  const l=S.b.luego.find(l=>l.d<=S.d);if(l){S.b.luego=S.b.luego.filter(x=>x!=l);const o=TRATOS[l.i].o[l.o];aplica(o[3]);guarda();habla(o[2]);cuadro('',o[2],[['Seguir',()=>{}]])}}
 function aplica(f){for(const k of MED)if(f[k])suma(k,f[k]);const b=S.b;if(f.chat)b.chat+=f.chat;if(f.torp)b.torp=clamp(b.torp+f.torp,0,20);if(f.rompe&&!roto(f.rompe))b.rota.push(f.rompe);if(f.duerme)b.g[f.duerme].d=1;if(f.cansa)b.g[f.cansa].c=90;if(f.atajo)b.atajo=1;if(f.aviso)b.aviso=1}
 // Una tarea terminada: la gente se cansa y se guarda la partida
@@ -57,11 +57,11 @@ function charla(n){S.hab=n;const g=S.b.g[n],t=S.av&&tarea()=='trato'&&TRATOS[S.b
 function literas(){cuadro('Descanso',rige('doble')?'Hoy hay doble guardia. Nadie duerme.':'Dormido se repone, pero su puesto va más lento.',NOMBRES.filter(n=>S.b.preso!=n).map(n=>{const g=S.b.g[n];return[`${n} · cansancio ${g.c|0} · ${g.d?'despertar':'a dormir'}`,()=>{g.d=g.d?0:1;literas()},rige('doble')&&!g.d]}).concat([['Cerrar',()=>{}]]))}
 const mejoras=vuelve=>Object.entries(SIST).map(([k,[t,q]])=>{const v=S.b.niv[k],c=COSTO[v]+(rige('repuestos')?2:0);return v>2?[`${t} · al máximo`,()=>{},1]:[`${t} ${v} → ${v+1} · ${c} chatarra · ${q}`,()=>{S.b.chat-=c;S.b.niv[k]++;if(k=='casco')S.b.esc++;if(k=='tubos')S.b.torp+=2;snd.lever();snd.timbre();guarda();vuelve()},S.b.chat<c]});
 function maquinaria(){cuadro('Maquinaria',`Chatarra: ${S.b.chat}`,[...S.b.rota.map(k=>[`Arreglar ${SIST[k][0].toLowerCase()} · ROTO`,()=>abre('averia',k)]),...mejoras(maquinaria),['Cerrar',()=>{}]])}
-function llegaBase(){nav=null;S.pan=null;S.parte=parte();if(S.d>=DIAS.length-1)return fin();S.d++;S.k=0;const b=S.b;S.hits=0;b.torp=Math.max(b.torp,6+b.niv.tubos*2);b.esc=b.niv.casco;b.atajo=b.aviso=b.cafe=0;for(const n of NOMBRES)b.g[n]={c:8,d:0};suma('energia',30);suma('moral',8);S.e.alerta=Math.min(S.e.alerta,25);b.chat+=2;S.st='base';S.t=S.sale=S.sube=0;S.lista=S.enc=1;yo={x:LUGAR.muelle[0],p:0,m:-1,a:0,esc:0};S.car=[];S.pista=0;pone('',0);snd.good();guarda();zones();enBase()}
-function enBase(){cuadro(`Parte de la misión ${S.d}`,S.parte,[['Seguir',diario]])}
+function llegaBase(){nav=null;S.pan=null;S.parte=parte();if(S.d>=DIAS.length-1)return fin(S.parte);S.d++;S.k=0;S.b.m=0;const b=S.b;S.hits=0;b.torp=Math.max(b.torp,6+b.niv.tubos*2);b.esc=b.niv.casco;b.atajo=b.aviso=b.cafe=0;for(const n of NOMBRES)b.g[n]={c:8,d:0};suma('energia',30);suma('moral',8);S.e.alerta=Math.min(S.e.alerta,25);b.chat+=2;S.st='base';S.t=S.sale=S.sube=0;S.lista=S.enc=1;yo={x:LUGAR.muelle[0],p:0,m:-1,a:0,esc:0};S.car=[];S.pista=0;pone('',0);snd.good();guarda();zones();enBase()}
+function enBase(){cuadro(S.turno||`Parte de la misión ${S.d}`,S.parte,[['Seguir',diario]])}
 
 /* ---------- Los puestos que no son el escritorio ---------- */
-function abre(t,k){manda=0;va2=null;if(t=='orden')return llegada();if(t=='contra')return contra();S.pan=t=='ida'&&!S.enc?'enciende':t=='base'||t=='ida'?'timon':t;if(S.pan=='enciende')empieza2();const b=S.b;pone('',0);snd.slide();
+function abre(t,k){manda=0;va2=null;if(t=='orden')return S.d==0&&!S.b.a?escena('A',llegada):S.d==2&&!S.b.eco?escena('C',llegada):llegada();if(t=='contra')return contra();S.pan=t=='ida'&&!S.enc?'enciende':t=='base'||t=='ida'?'timon':t;if(S.pan=='enciende')empieza2();const b=S.b;pone('',0);snd.slide();
  if(t=='averia'){k=k||b.rota[0];if(!k){S.pan=null;return hecho()}arregla(k)}
  if(t=='combate'){const{az}=azar(S.n*83+S.d*7+S.k),n=S.d>2?2:1;tb={a:0,s:[],t:0,d:0,f:null,tu:[0,1,2,3].map(i=>({c:i<b.torp?1:0,ab:0})),que:'',tp:null,meta:n,ok:0,lim:60+n*25};for(let i=0;i<n+1;i++)tb.s.push({x:60+i*150+az()*40,v:(az()<.5?-1:1)*(9+az()*7+S.d),k:.5+az()*.22,q:i<n?(i%2?'destructor':'mercante'):S.d>1?'hospital':'mercante',m:0})}
  if(S.pan=='timon')navega(t=='ida');
@@ -92,13 +92,13 @@ function naveMedidas(px){const y=H-(desk.land?46:62),h=desk.land?42:54,a=desk.la
 const LIM=()=>S.st=='base'?[34,BW-34]:[56,464];
 function caminar(dt){const v=(S.st=='base'?290:250/pasoPx(yo.x,yo.p))*(S.hits>1&&yo.p?.7:1);if(yo.esc){yo.esc+=dt*1.7;if(yo.esc>=1){yo.p=1-yo.p;yo.esc=0;zones()}return}let d=manda;if(!d&&va2){let x=va2.x;if(va2.p!=yo.p)x=ESCALAS.reduce((a,b)=>Math.abs(b-yo.x)+Math.abs(b-va2.x)<Math.abs(a-yo.x)+Math.abs(a-va2.x)?b:a);if(Math.abs(x-yo.x)<=v*dt+.5){yo.x=x;if(va2.p!=yo.p){yo.esc=.01;snd.clunk()}else va2=null}else d=Math.sign(x-yo.x)}
  if(d){yo.m=d;yo.x=clamp(yo.x+d*v*dt,...LIM());const a=yo.a;yo.a+=dt*13;if((a/Math.PI|0)!=(yo.a/Math.PI|0))snd.paso()}else yo.a=0}
-function pasoNave(dt){if(!$('cuadro').hidden)return;chispa=chispa.filter(c=>{c.x+=c.vx*dt;c.y+=c.vy*dt;return(c.l-=dt)>0});
+function pasoNave(dt){if(!$('cuadro').hidden)return;if(perdido())return fin();chispa=chispa.filter(c=>{c.x+=c.vx*dt;c.y+=c.vy*dt;return(c.l-=dt)>0});
  if(S.pan){({timon:pasoTimon,combate:pasoTubos,enciende:pasoEn,averia:pasoAveria,morse:pasoMorse,sintonia:pasoDial})[S.pan](dt);return}
  caminar(dt);const n=S.nz;S.nz=acciones().map(a=>a[0]).join();if(n!=S.nz)zones();
- suma('energia',dt*(roto('motor')?-.35:rige('luz')?.45:.9)-dt*.3*S.hits);suma('alerta',-dt*.35);suma('moral',-dt*.04);if(fg){fg.v=Math.min(2,fg.v+dt*.03);suma('energia',-dt*fg.v);if(cada(.35,dt))snd.brasa()}
+ suma('energia',dt*(roto('motor')?-.35:rige('luz')?.45:.9)-dt*.3*S.hits);suma('alerta',-dt*.35);suma('moral',-dt*.04);if(fg){fg.v=Math.min(1,fg.v+dt*.03);suma('energia',-dt*fg.v);if(cada(.35,dt))snd.brasa()}
  cadena(dt);for(const k of NOMBRES){const g=S.b.g[k];if(g.d&&(g.c-=dt*4)<=5){g.c=5;g.d=0;pone(k+' ya descansó.',2)}}
  if(!S.av&&(esperaT-=dt)<=0)avisa();if(S.av&&meta()&&cada(3.2,dt)&&tarea()!='base')snd.aviso();
- if(sayT<=0){const t=S.hits&&S.av&&T%9<3?'Entra agua abajo. Ve y bombea.':S.n||S.d||S.k||T%8>3.4?dicho():T%16>8?'Toca el PLANO y vas directo.':'Toca a dónde quieres caminar.';if($('say').textContent!=t)pone(t,-3,'pista')}}
+ if(sayT<=0){const t=S.e.energia<15&&(roto('motor')||fg||S.hits)?fg?'Casi sin energía. ¡Apaga el fuego!':S.hits?'Casi sin energía. ¡Bombea!':'Casi sin energía. Arregla el motor en MAQUINARIA.':S.hits&&S.av&&T%9<3?'Entra agua abajo. Ve y bombea.':S.n||S.d||S.k||T%8>3.4?dicho():T%16>8?'Toca el PLANO y vas directo.':'Toca a dónde quieres caminar.';if($('say').textContent!=t)pone(t,-3,'pista')}}
 const tonoM=()=>480+mo.tono*620;
 function pasoMorse(dt){if(sayT<=0){const t=mo.fin?'':mo.b||mo.i?'Punto: toca corto. Raya: mantén.':'Copia la letra marcada con la palanca.';if($('say').textContent!=t)pone(t,-3,'pista')}if(mo.fin&&T-mo.fin>2.4){cierra();hecho()}}
 // Receptor: encender, subir la antena, hallar la banda, sintonizar y limpiar con el filtro

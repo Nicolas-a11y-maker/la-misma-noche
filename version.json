@@ -1,8 +1,8 @@
 {
-  "code": 16,
-  "name": "7.0",
+  "code": 17,
+  "name": "8.0",
   "appMinima": 1,
-  "zip": "versiones/juego-16.zip",
-  "sha256": "7840c4e3bade645711c57caebd630ae00d0d4c6ac95f4f7249a8b3d5a660f723",
-  "notas": "Base nueva con dique, depósito y garita. Muelles arreglados. Gente grande. Entrada, menú y la historia de Medina."
+  "zip": "versiones/juego-17.zip",
+  "sha256": "111c82c350118a62b4d472f259d87f890e993ffd2d6a110e699b6204f7899807",
+  "notas": "Tres órdenes el primer día, interruptor READY, el 227 en siluetas y cinco escenas de Medina."
 }

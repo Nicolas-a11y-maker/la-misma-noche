@@ -1,8 +1,8 @@
 {
-  "code": 13,
-  "name": "5.0",
+  "code": 14,
+  "name": "5.1",
   "appMinima": 1,
-  "zip": "versiones/juego-13.zip",
-  "sha256": "0cb99a9e97c06ac06e0cc780d197880dcd841ae27e021011c4aa667265ae98e0",
-  "notas": "Misiones: sales de la base, llegas al punto y vuelves. Consolas nuevas para navegar, reparación por pasos y perillas que giran con el dedo."
+  "zip": "versiones/juego-14.zip",
+  "sha256": "7eb694aec04128e78186e3dd1f59a9c4350ecb8b0e1b1ba8bdc2e9500885fb62",
+  "notas": "Base nueva para caminar: ropero, comandante, taller y muelle. Enciendes tú el submarino y la mira ahora es de periscopio."
 }

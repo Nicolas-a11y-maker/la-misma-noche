@@ -11,13 +11,8 @@ const visor=(t,v,x,y,c='#ffc27a')=>{txt(t,x,y,'#dcd2b0');R(x,y+9,40,11,'#0a0c0a'
 function marco(x,y,w,h){if(T%.8<.55){for(const A of[x-1,x+w-5])for(const B of[y-1,y+h-1])R(A,B,6,2,'#ffc27a');for(const A of[x-1,x+w-1])for(const B of[y-1,y+h-5])R(A,B,2,6,'#ffc27a')}}
 
 /* ---------- Misiones ---------- */
-const MISION=[['Primera salida','Ve al punto y espera la orden.'],['Voces en el agua','Alguien usa nuestra radio. Averigua quién.'],['Niebla','Nadie ve nada arriba. Tampoco ellos.'],['Cacería','Van tras el 227. Dispara primero.'],['Mar de minas','El punto está rodeado. Ve despacio.'],['Alguien a bordo','Uno de los tuyos habla con ellos.'],['Última orden','Una más y vuelves a casa.']];
+const MISION=[['Primera salida','Navega hasta el punto y espera órdenes.'],['Voces en el agua','Alguien usa nuestra radio. Averigua quién.'],['Niebla','Nadie ve nada arriba. Tampoco ellos.'],['Cacería','Van tras el 227. Dispara primero.'],['Mar de minas','El punto está rodeado. Ve despacio.'],['Alguien a bordo','Uno de los tuyos habla con ellos.'],['Última orden','Es la última misión. Después, a casa.']];
 const TRABAJO={orden:'descifrar la orden',sintonia:'escuchar la radio',morse:'copiar el morse',combate:'hundir barcos'};
-function informe(){const l=plan(S.n,S.d),o=l.filter(t=>TRABAJO[t]).map(t=>TRABAJO[t]);S.st='base';S.t=9;S.sale=0;calla();pone('',0);zones();
- cuadro(`Misión ${S.d+1} de ${DIAS.length}: ${MISION[S.d][0]}`,`${MISION[S.d][1]} En el punto: ${o.length>1?o.slice(0,-1).join(', ')+' y '+o.at(-1):o[0]}. Luego vuelve a la base.`,[['Zarpar',()=>{S.sale=.01;snd.sirena(0);snd.bomba()}],['Taller',taller]])}
-const taller=()=>cuadro('Taller',`Chatarra: ${S.b.chat}`,[...mejoras(taller),['Volver',informe]]);
-function pasoBase(dt){if(S.sale&&(S.sale+=dt)>2){S.sale=0;aBordo();abre('ida')}}
-
 /* ---------- El puente ---------- */
 const TEL=['PARA','LENTA','MEDIA','TODA'],VEL=[0,16,28,44],SONAR=130,OIDO=78,TY=i=>90-i*24;
 const RUTA=[['mina','caja'],['mina','caja','roca'],['mina','mina','caja'],['barco','mina','caja'],['roca','mina','mina','caja'],['barco','roca','caja','mina'],['barco','mina','roca','mina','caja']];
@@ -74,7 +69,7 @@ function drawTimon(){fondo2('');ventana();const[a,b]=NA(),[x,y]=NB(),X=a+56,Y=b+
 const PASOS={motor:['corta','saca','mete','aprieta','da'],bomba:['cierra','saca','mete','aprieta','abre'],tubos:['cierra','suelda','aprieta','abre']},PIEZA={motor:'BUJIA',bomba:'JUNTA',tubos:'TUBO'};
 const PASOT={corta:['CORTA LUZ','Corta la luz: toca el interruptor.'],da:['PRUEBA','Todo firme. Prende la luz otra vez.'],cierra:['CIERRA','Hay presión. Gira la VALVULA a la derecha hasta cerrarla.'],abre:['PRUEBA','Todo firme. Gira la VALVULA a la izquierda para abrir.'],saca:['SACA','Saca la pieza quemada: arrástrala afuera.'],mete:['CAMBIA','Arrastra la pieza nueva del cajón al hueco.'],suelda:['SUELDA','Pasa el dedo despacio por toda la grieta.'],aprieta:['APRIETA','Gira cada perno a la derecha hasta el verde.']};
 const PERNOS=[[74,26],[154,26],[74,92],[154,92]],HUECO=[114,59],GRIETA=[[88,50],[96,62],[104,54],[113,66],[122,55],[131,64],[140,57]],bien=v=>v>=.8&&v<=1;
-const paso1=()=>PASOS[rep.k][rep.i],hacer=()=>rep.fin?'':rep.p.some(v=>v>1)?'Muy apretado. Devuélvelo un poco a la izquierda.':PASOT[paso1()][1];
+const paso1=()=>PASOS[rep.k][rep.i],hacer=()=>rep.fin?'':rep.que=='perno'&&bien(rep.p[rep.u])?'¡Ahí está! Suelta.':rep.p.some(v=>v>1)?'Muy apretado. Gíralo un poco a la izquierda.':PASOT[paso1()][1];
 function arregla(k){const{az}=azar(S.n*17+S.d*5+k.length);rep={k,i:0,sw:1,val:0,p:PERNOS.map(()=>.12+az()*.3),pz:null,s:Array(13).fill(0),u:0,g:0,que:''}}
 function sigueRep(){rep.i++;snd.timbre();if(rep.i>=PASOS[rep.k].length){rep.i--;rep.fin=T;S.b.rota=S.b.rota.filter(k=>k!=rep.k);marca('FUNCIONA');snd.good()}}
 const cajon=()=>{const[a,b]=NA();return[a+144,b+101]},hueco=()=>{const[a,b]=NB();return[a+HUECO[0],b+HUECO[1]]};
@@ -86,11 +81,13 @@ function tocaRep(x,y){const[a,b]=NB(),X=x-a,Y=y-b,t=paso1(),no=()=>{snd.clic();p
 function solda(X,Y){if(Math.abs(Y-59)>22)return;const i=Math.round((X-88)/52*12);if(i<0||i>12)return;rep.f=[X,Y,T];if(!rep.s[i]){rep.s[i]=1;snd.brasa();for(let j=0;j<4;j++)chispa.push({x:X,y:Y,vx:(Math.random()-.5)*60,vy:-20-Math.random()*40,l:.6,c:'#fff0a0'})}if(rep.s.every(v=>v)){rep.que='';sigueRep()}}
 function mueveRep(x,y){const[a,b]=NB();if(rep.fin)return;if(rep.que=='pieza')rep.pz=[x,y];if(rep.que=='sopla'){const l=rep.l,X=x-a,Y=y-b,n=Math.ceil(Math.abs(X-l[0])/3)||1;for(let q=1;q<=n&&rep.que;q++)solda(mix(l[0],X,q/n),mix(l[1],Y,q/n));rep.l=[X,Y]}
  if(rep.que=='val'){const o=rep.val;rep.val=clamp(o+giro(x,y)/(TAU*1.2));if((o*14|0)!=(rep.val*14|0)){snd.ratchet();if(rep.val<.9)snd.bomba()}if(paso1()=='cierra'?rep.val>.98:rep.val<.08){rep.que='';snd.clunk();sigueRep()}}
- if(rep.que=='perno'){const i=rep.u,o=rep.p[i],n=clamp(o+giro(x,y)/(TAU*1.4),0,1.3);rep.p[i]=n;if((o*14|0)!=(n*14|0))snd.ratchet();if(!bien(o)&&bien(n))snd.clunk()}}
+ if(rep.que=='perno'){const i=rep.u,o=rep.p[i],q=giro(x,y),n=clamp(o+q/(TAU*1.4)*(q>0&&bien(o)?.3:1),0,1.3);rep.p[i]=n;if((o*14|0)!=(n*14|0))snd.ratchet();if(!bien(o)&&bien(n))snd.clunk()}}
 function sueltaRep(){if(rep.que=='pieza'){const[x,y]=rep.pz,[a,b]=hueco(),d=Math.hypot(x-a,y-b),t=paso1();rep.pz=null;if(t=='saca'&&d>26||t=='mete'&&d<24){snd.clunk();sigueRep()}else snd.clic()}else if(rep.que=='perno'&&rep.p.every(bien))sigueRep();rep.que=''}
 function pasoAveria(){if(!rep.fin&&sayT<=0){const t=hacer();if($('say').textContent!=t)pone(t,-3,'pista')}if(rep.fin&&T-rep.fin>1.3){cierra();S.b.chat++;if(S.av&&tarea()=='averia')hecho();else guarda()}}
 // La pieza: vieja quemada o nueva
 function pieza(x,y,k,v){const c=v?['#3a2a26','#5a3a30','#1a1210']:['#c9ccd0','#ffffff','#7c8a94'];if(k=='motor'){R(x-5,y-12,10,24,'#0a0c0a');R(x-4,y-11,8,9,v?'#6a4a3a':'#f0e2c4');R(x-4,y-2,8,5,c[2]);R(x-3,y+3,6,8,c[0]);R(x-3,y+3,2,8,c[1])}else{O(x,y,13,'#0a0c0a');O(x,y,12,c[0]);O(x-2,y-2,9,c[1]);O(x,y,7,'#0a0c0a');O(x,y,6,'#23281f');for(let i=0;i<6;i++){const q=i*TAU/6;R(x+Math.cos(q)*9-1,y+Math.sin(q)*9-1,2,2,c[2])}}}
+const interruptor=(x,y,on)=>{R(x+14,y+22,28,64,'#0a0c0a');R(x+15,y+23,26,62,'#b5a184');R(x+24,y+34,8,40,'#0a0c0a');const u=on?-1:1;P([[x+25,y+54],[x+31,y+54],[x+32,y+54+u*22],[x+24,y+54+u*22]],'#dcdcd0');O(x+28,y+54+u*22,7,'#0a0c0a');O(x+28,y+54+u*22,6,'#c8385a');O(x+26,y+52+u*22,2,'#f08a9a');txt('1',x+17,y+26,INK);txt('0',x+17,y+76,INK);};
+const valvula=(c,d,q)=>{R(c-5,d-42,10,90,'#0a0c0a');R(c-4,d-42,8,90,'#7c6a4a');R(c-4,d-42,2,90,'#c09a6a');O(c,d,21,'#0a0c0a');for(let i=0;i<60;i++){const e=i*TAU/60;R(c+Math.cos(e)*18-2,d+Math.sin(e)*18-2,4,4,'#c8385a')}for(let i=0;i<5;i++){const e=q+i*TAU/5;Li(c,d,c+Math.cos(e)*18,d+Math.sin(e)*18,'#f08a9a');O(c+Math.cos(e)*18,d+Math.sin(e)*18,3,i?'#7a1f3c':'#ffe0a0')}O(c,d,5,'#0a0c0a');O(c,d,4,'#e8c46a');};
 function drawAveria(){fondo2('');const[a,b]=NA(),[x,y]=NB(),k=rep.k,l=PASOS[k],t=rep.fin?'':paso1(),con=k=='motor'?rep.sw:1-rep.val;caja(a,b,176,118);caja(x,y,176,118);
  // lista de pasos
  R(a+6,b+8,96,102,'#0a0c0a');papelito(a+8,b+10,92,98,'#e4d4b4');txt(SIST[k][0].toUpperCase(),a+14,b+15,'#8f4354');l.forEach((p,i)=>{const h=i<rep.i||rep.fin,Y=b+30+i*15;R(a+14,Y,8,8,INK);R(a+15,Y+1,6,6,h?'#2f8a6c':i==rep.i?'#ffd08a':'#e4d4b4');txt(PASOT[p][0],a+27,Y+1,h?'#2f8a6c':i==rep.i?INK:'#9a8a7a')});
@@ -98,8 +95,8 @@ function drawAveria(){fondo2('');const[a,b]=NA(),[x,y]=NB(),k=rep.k,l=PASOS[k],t
  aguja(a+112,b+10,56,34,con*(rep.fin?.6:.92)+rnd(T*10|0)*.04*con,k=='motor'?'LUZ':'PRESION',1);aguja(a+112,b+50,56,34,rep.p[rep.u]/1.3,'FUERZA',1,[.61,.78]);
  R(a+112,b+90,56,22,'#0a0c0a');R(a+113,b+91,54,20,'#2b2a22');const nueva=k!='tubos'&&['saca','mete','corta','cierra'].includes(t);if(nueva&&!(t=='mete'&&rep.pz)){C.save();C.translate(a+144,b+101);C.rotate(k=='motor'?Math.PI/2:0);C.scale(.8,.8);pieza(0,0,k,0);C.restore()}else if(k!='tubos'&&!nueva)txt('VACIO',a+125,b+98,'#6a6658');else if(k=='tubos')txt('SOPLETE',a+119,b+98,'#c9843f');
  // interruptor o válvula
- if(k=='motor'){R(x+14,y+22,28,64,'#0a0c0a');R(x+15,y+23,26,62,'#b5a184');R(x+24,y+34,8,40,'#0a0c0a');const u=rep.sw?-1:1;P([[x+25,y+54],[x+31,y+54],[x+32,y+54+u*22],[x+24,y+54+u*22]],'#dcdcd0');O(x+28,y+54+u*22,7,'#0a0c0a');O(x+28,y+54+u*22,6,'#c8385a');O(x+26,y+52+u*22,2,'#f08a9a');txt('1',x+17,y+26,INK);txt('0',x+17,y+76,INK);foco(x+28,y+14,'#ff5a4a',rep.sw);placa('LUZ',x+28,y+96)}
- else{const q=rep.val*TAU*1.2,c=x+28,d=y+56;R(c-5,y+14,10,90,'#0a0c0a');R(c-4,y+14,8,90,'#7c6a4a');R(c-4,y+14,2,90,'#c09a6a');O(c,d,21,'#0a0c0a');for(let i=0;i<60;i++){const e=i*TAU/60;R(c+Math.cos(e)*18-2,d+Math.sin(e)*18-2,4,4,'#c8385a')}for(let i=0;i<5;i++){const e=q+i*TAU/5;Li(c,d,c+Math.cos(e)*18,d+Math.sin(e)*18,'#f08a9a');O(c+Math.cos(e)*18,d+Math.sin(e)*18,3,i?'#7a1f3c':'#ffe0a0')}O(c,d,5,'#0a0c0a');O(c,d,4,'#e8c46a');placa('VALVULA',x+30,y+106)}
+ if(k=='motor'){interruptor(x,y,rep.sw);foco(x+28,y+14,'#ff5a4a',rep.sw);placa('LUZ',x+28,y+96)}
+ else{valvula(x+28,y+56,rep.val*TAU*1.2);placa('VALVULA',x+30,y+106)}
  // la máquina abierta
  R(x+58,y+8,112,102,'#0a0c0a');R(x+59,y+9,110,100,'#6a7478');R(x+61,y+11,106,96,'#454f54');R(x+61,y+11,106,2,'#9aa6aa');for(let i=0;i<5;i++)R(x+88,y+16+i*4,52,2,'#2b3236');for(let i=0;i<4;i++)R(x+88,y+92+i*4,52,2,'#2b3236');Li(x+61,y+59,x+86,y+59,'#c9843f');Li(x+142,y+59,x+167,y+59,'#c9843f');
  const[hx,hy]=hueco();if(k=='tubos'){R(x+62,y+42,104,34,'#0a0c0a');R(x+62,y+44,104,30,'#7c8a94');R(x+62,y+46,104,6,'#b9c4cc');R(x+62,y+68,104,5,'#4c5a64');GRIETA.slice(1).forEach((p,i)=>{const q=GRIETA[i];Li(x+q[0],y+q[1],x+p[0],y+p[1],'#0a0c0a');Li(x+q[0],y+q[1]+1,x+p[0],y+p[1]+1,'#0a0c0a')});rep.s.forEach((v,i)=>{if(!v)return;const X=88+i*52/12,j=Math.min(5,i/2|0),p=GRIETA[j],q=GRIETA[j+1],u=clamp((X-p[0])/(q[0]-p[0]));O(x+X,y+mix(p[1],q[1],u),4,'#e8b45c');O(x+X-1,y+mix(p[1],q[1],u)-1,2,'#ffe0a0')})}

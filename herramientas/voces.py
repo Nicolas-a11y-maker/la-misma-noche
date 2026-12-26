@@ -33,7 +33,7 @@ def ambiente(x,r,q,t):
             i=int(z.integers(a,n-b));m=int(r*(.05+z.random()*(.11 if q[0]=='s' else .04)));k[i:i+m]=.13;voz[i:i+m]=.12 if q[0]=='s' else .5
         k[:r//30]=.2;k[-b:]=.16*np.exp(-np.arange(b)/(r*.06));return y*voz+(liso(n,2)-liso(n,14)*.7)*k
     return x
-QUIEN.update(raro=(5,.72,RADIO+',aecho=.8:.6:90|170:.4|.25'),lucia=(0,.95,',asetrate=44100*1.16,aresample=44100'),senora=(3,.82,',asetrate=44100*.94,aresample=44100'),ladron=(7,1.05,',asetrate=44100*.92,aresample=44100'),musico=(8,.95,''),mojado=(5,.72,',aecho=.8:.6:90|170:.35|.2')) # visitas
+QUIEN.update(raro=(5,.72,RADIO+',aecho=.8:.6:90|170:.4|.25'),lucia=(0,.95,',asetrate=44100*1.16,aresample=44100'),senora=(3,.82,',asetrate=44100*.94,aresample=44100'),ladron=(7,1.05,',asetrate=44100*.92,aresample=44100'),musico=(8,.95,''),jefe=(8,.88,''),mojado=(5,.72,',aecho=.8:.6:90|170:.35|.2')) # visitas
 c=so.OfflineTtsConfig(model=so.OfflineTtsModelConfig(supertonic=so.OfflineTtsSupertonicModelConfig(duration_predictor=K+'duration_predictor.int8.onnx',text_encoder=K+'text_encoder.int8.onnx',vector_estimator=K+'vector_estimator.int8.onnx',vocoder=K+'vocoder.int8.onnx',tts_json=K+'tts.json',unicode_indexer=K+'unicode_indexer.bin',voice_style=K+'voice.bin'),num_threads=1))
 M=so.OfflineTts(c)
 CADENA='highpass=f=60,equalizer=f=170:t=q:w=1:g=1.5,equalizer=f=3000:t=q:w=1.2:g=1.5,acompressor=threshold=-22dB:ratio=2.2:attack=12:release=180'

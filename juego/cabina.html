@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>SUB 227: cabina en 3D</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<style>
+@font-face{font-family:'Jersey 10';src:url(letra.woff2) format('woff2')}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;overflow:hidden;background:#030306;overscroll-behavior:none}
+body{font:24px/1.05 'Jersey 10',ui-monospace,monospace;color:#f3dfd3;user-select:none;-webkit-user-select:none;touch-action:none}
+canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;touch-action:none}
+#velo{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,#0000 60%,#0008 100%)}
+#rojo,#negro{position:absolute;inset:0;pointer-events:none;opacity:0}#rojo{background:#c0202a}#negro{background:#030306;opacity:1}
+button{font:inherit;color:inherit;border:0;background:#2b2231e8;min-height:48px;padding:4px 18px;box-shadow:0 3px #0d0916;touch-action:none;cursor:pointer}button:active{transform:translateY(3px);box-shadow:none}button:focus-visible{outline:3px solid #ffd08a}button.go{background:#a8602a;box-shadow:0 3px #4a2410}
+#barras{position:absolute;left:max(10px,env(safe-area-inset-left));top:8px;display:flex;gap:8px;pointer-events:none}
+#barras div{position:relative;width:min(118px,21vw);height:20px;background:#0d0916c0;font-size:17px;line-height:18px;padding-left:5px;overflow:hidden;text-shadow:1px 1px #0d0916}#barras i{position:absolute;left:0;top:0;bottom:0;z-index:-1;transition:width .3s}#barras div{z-index:0}
+#arriba{position:absolute;right:max(8px,env(safe-area-inset-right));top:6px;display:flex;gap:8px;align-items:center}#fps{font-size:17px;color:#9fb8a8;pointer-events:none;text-align:right}#arriba button{min-height:40px;font-size:20px;padding:2px 12px}
+#say{position:absolute;left:4%;width:92%;bottom:14px;text-align:center;pointer-events:none;font-size:clamp(23px,6.2vmin,30px);text-shadow:2px 0 #0d0916,-2px 0 #0d0916,0 2px #0d0916,0 -2px #0d0916,2px 2px #0d0916,-2px -2px #0d0916}#say.pista{color:#ffc27a}#say.mal{color:#ff8a8a}#say b{display:block;font-weight:400;font-size:18px;color:#ffb050}
+#carta{position:absolute;left:50%;top:36px;transform:translateX(-50%);width:max-content;max-width:94vw;background:#0d0916d8;padding:5px 12px;text-align:center;font-size:22px;pointer-events:none;color:#ffe0b8}#carta small{display:block;font-size:19px;color:#c9b6cc}
+@media(orientation:portrait){#say{bottom:74px}#temas{bottom:130px}}@media(orientation:landscape){#carta{display:none}.mesa #say{bottom:auto;top:36px}}
+#marca{position:absolute;left:0;top:0;pointer-events:none;text-align:center;font-size:21px;color:#ffc27a;text-shadow:0 2px #0d0916,2px 0 #0d0916,-2px 0 #0d0916;will-change:transform}#marca:after{content:"";display:block;width:14px;height:14px;margin:2px auto 0;border:solid #ffc27a;border-width:0 4px 4px 0;transform:rotate(45deg)}
+#sale{position:absolute;left:max(10px,env(safe-area-inset-left));bottom:12px}#mano{position:absolute;width:112px;height:112px;margin:-56px 0 0 -56px;border:4px solid #f3dfd355;border-radius:50%;pointer-events:none}#mano i{position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px 0 0 -22px;background:#f3dfd388;border-radius:50%}
+#temas{position:absolute;right:max(10px,env(safe-area-inset-right));bottom:56px;display:grid;gap:8px}
+#fin{position:absolute;inset:0;display:grid;align-content:center;justify-items:center;gap:12px;background:#0d0916e8;text-align:center;padding:14px}#fin h1{margin:0;font-weight:400;font-size:clamp(44px,13vmin,76px);line-height:.85;color:#d8604c}#fin p{margin:0;max-width:22em}#fin small{color:#9fb8a8;font-size:21px}#fin div{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+[hidden]{display:none!important}
+</style></head><body>
+<canvas id="c" aria-label="Cabina del SUB 227"></canvas><div id="velo"></div><div id="rojo"></div>
+<div id="barras" aria-live="off"></div><div id="arriba"><span id="fps"></span><button id="menu">Menú</button></div>
+<div id="carta" hidden></div><div id="marca" hidden></div><div id="mano" hidden><i></i></div><div id="temas" hidden></div>
+<div id="say" role="status"></div><button id="sale" hidden>Volver</button><div id="negro"></div><div id="fin" hidden></div>
+<script src="voces.js"></script><script src="escenas.js"></script><script src="tres.js"></script><script src="cabina.js"></script>
+</body></html>

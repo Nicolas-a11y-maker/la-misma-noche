@@ -11,6 +11,9 @@ Juego de misterio en pixel art. Llevas la radio del SUB 227: descifras en la má
 | `juego/paseo.js` | Caminar en grande por el submarino y la base: cámara, zonas, muelles y mini plano |
 | `juego/historia.js` | La entrada, el menú, la foto de Abril y el diario de Medina |
 | `juego/escenas.js` | Las tres órdenes del Día 1, `evaluateTurn`, el corte del 227 y las escenas cortas |
+| `juego/cabina.html`, `juego/cabina.js` | La cabina en 3D (botón "Prueba 3D"): LEIVA, inundación, soldadura y sellos |
+| `juego/tres.js` | Motor 3D pequeño y propio, sin librerías |
+| `herramientas/prueba-cabina.js` | Juega la cabina 3D completa con el dedo |
 | `juego/consola.js` | Las misiones, las consolas del puente y el taller de reparación |
 | `juego/guerra.js` | El contexto de cada misión, el plazo, las órdenes que chocan, las averías en cadena, el parte final y las reglas |
 | `juego/detalle.js` | La gente y los compartimentos de cerca, y el tacto: botones que se hunden, relés, chispas y vibración |

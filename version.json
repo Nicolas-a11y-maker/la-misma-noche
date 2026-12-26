@@ -1,8 +1,8 @@
 {
-  "code": 17,
-  "name": "8.0",
+  "code": 18,
+  "name": "8.1",
   "appMinima": 1,
-  "zip": "versiones/juego-17.zip",
-  "sha256": "111c82c350118a62b4d472f259d87f890e993ffd2d6a110e699b6204f7899807",
-  "notas": "Tres órdenes el primer día, interruptor READY, el 227 en siluetas y cinco escenas de Medina."
+  "zip": "versiones/juego-18.zip",
+  "sha256": "c54f3ef96759a65309109846da34fcd81b07195529b92d97b7fd3c79d18d4983",
+  "notas": "Prueba de la cabina en 3D, intro arreglada y textos del sello al momento"
 }

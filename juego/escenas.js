@@ -8,6 +8,7 @@ const debeDe=m=>m.unit?!UNIDADES.includes(m.unit)||m.msg_date!=HOY1?'F':m.radio_
 const BIEN1={T:[-5,5,0],F:[-5,0,-5],D:[-5,-5,-5]};
 // Un turno completo sin tocar la partida: qué debía ser, cuánto cambia y si golpea. stamp: TRUE_ECHO, FALSE_ECHO o DENIED (o su inicial)
 function evaluateTurn(msg,stamp,state){const s=stamp[0],debe=debeDe(msg),ok=s==debe,d=msg.unit?ok?BIEN1[debe]:[-10,debe=='T'?-10:0,15]:EFECTO[msg.tipo][s],n={};['energia','moral','alerta'].forEach((k,i)=>n[k]=Math.max(0,Math.min(100,state[k]+d[i])));return{ok,hit:!ok,debe,state:n}}
+const corteDe=e=>e.moral<=15&&e.alerta<40?'END_PARANOIA':e.alerta<30&&e.energia>20?'END_CLEAN':'END_COMPROMISED';
 // lo sellado en cada misión; las partidas viejas no traen el día anotado
 const selladas=d=>{const l=S.log.filter(l=>l.d==d);return l.length?l:S.log[d]&&S.log[d].d==null?[S.log[d]]:[]},bienHoy=d=>selladas(d).every(l=>l.s==DEBE[l.t]);
 const logBien=v=>{const n=v.log.length-v.d;return!v.d?n<4:n==0||n==2||v.k>0&&(n==1||n==3)};
@@ -59,6 +60,8 @@ const ACTOS={
  D:{l:[['medina','Es la misma orden. La misma hora.'],['r6','Cumpla el protocolo. El eco no admite afectos.'],['mojado','Si estampas TRUE ECHO, los condenas otra vez. Si estampas DENIED, nos hundes hoy.']],
   fin:f=>{S.b.fi=1;guarda();sale(f)}}};
 const OCULTO='La orden de los 41 no vino del enemigo. Salió de Mando.',ACTOS_L=[...Object.values(ACTOS).flatMap(a=>a.l).filter(l=>typeof l[1]=='string'),['r5',OCULTO]];
+// lo que dice LEIVA en la cabina en 3D
+const CABINA_L=['¡Agua! ¡Cierra la válvula!','¡Ahora suelda la grieta!','¡Ayúdame con la bomba!','Aguantó. Buen trabajo.','Duermo poco. Oigo golpes en el casco. No son nuestros.','Esa chapa no es de nadie de aquí.'].map(t=>['musico',t]);
 const QUIENES={medina:'MEDINA',mojado:'SOBREVIVIENTE',abril:'CARTA',r6:'MANDO',r5:'309'};
 let acto=null;
 function escena(k,f){if(!aBordoVa()||S.tut!=null)return f();drag=null;tool=null;$('zones').inert=true;acto={k,f,i:-1,t:0,u:0,d:0,lim:0,m:Array(84).fill(1),x:0,y:0,on:0,fin:0};calla();document.body.classList.add('acto');$('salta').hidden=$('acto').hidden=false;red=0;if(k=='D')snd.creak();if(k=='C')snd.estatica(1);sigueActo()}

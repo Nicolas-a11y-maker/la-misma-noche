@@ -9,6 +9,8 @@ Juego de misterio en pixel art. Llevas la radio del SUB 227: descifras en la má
 | `juego/index.html` | Todo el juego: reglas, dibujos, escenas y sonidos |
 | `juego/nave.js` | El submarino por dentro: caminar, puestos, tripulación, torpedos, radio y base |
 | `juego/consola.js` | Las misiones, las consolas del puente y el taller de reparación |
+| `juego/guerra.js` | El contexto de cada misión, el plazo, las órdenes que chocan, las averías en cadena, el parte final y las reglas |
+| `juego/detalle.js` | La gente y los compartimentos de cerca, y el tacto: botones que se hunden, relés, chispas y vibración |
 | `juego/base.js` | La base, el ropero, el encendido y la mira de torpedos |
 | `juego/voces.js` | Las voces grabadas. Si cambias un texto narrado: `node herramientas/voces-grabar.js` |
 | `juego/version.js` | El número de versión |

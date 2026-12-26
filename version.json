@@ -1,8 +1,8 @@
 {
-  "code": 14,
-  "name": "5.1",
+  "code": 15,
+  "name": "6.0",
   "appMinima": 1,
-  "zip": "versiones/juego-14.zip",
-  "sha256": "7eb694aec04128e78186e3dd1f59a9c4350ecb8b0e1b1ba8bdc2e9500885fb62",
-  "notas": "Base nueva para caminar: ropero, comandante, taller y muelle. Enciendes tú el submarino y la mira ahora es de periscopio."
+  "zip": "versiones/juego-15.zip",
+  "sha256": "64f26d2734ea4b9794203e90279c423756f7b52cc8d3eae42d98bdb07b4bc4cb",
+  "notas": "Gente grande y detallada en cada compartimento, mandos que se hunden y vibran, y misiones de guerra con plazo, órdenes que chocan y un parte final."
 }

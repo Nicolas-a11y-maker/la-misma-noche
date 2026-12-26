@@ -1,8 +1,8 @@
 {
-  "code": 8,
-  "name": "3.2",
+  "code": 9,
+  "name": "3.3",
   "appMinima": 1,
-  "zip": "versiones/juego-8.zip",
-  "sha256": "f1939365d4550d1ffdc569cdd43e9efab17fcdf79d5f6bc95ff80721b4ff7464",
-  "notas": "Voces con acento ruso, tecla para borrar letras y sonidos que sí se oyen en el teléfono."
+  "zip": "versiones/juego-9.zip",
+  "sha256": "c0ec03263bc92df913a7a7cce00d12b49a2e47e450c1d6da3ea81b4fdaa54709",
+  "notas": "Tutorial, volumen por partes, tres mensajes por día y teclado arreglado."
 }

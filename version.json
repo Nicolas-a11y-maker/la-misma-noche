@@ -1,8 +1,8 @@
 {
-  "code": 12,
-  "name": "4.2",
+  "code": 13,
+  "name": "5.0",
   "appMinima": 1,
-  "zip": "versiones/juego-12.zip",
-  "sha256": "56f6387ef458ed97d18ffc5d716232cd66296157ccf74203d0eb0161dc30f741",
-  "notas": "El teclado ya no se enreda: una tecla equivocada no entra y te dice cuál toca. Los rotores se frenan solos."
+  "zip": "versiones/juego-13.zip",
+  "sha256": "0cb99a9e97c06ac06e0cc780d197880dcd841ae27e021011c4aa667265ae98e0",
+  "notas": "Misiones: sales de la base, llegas al punto y vuelves. Consolas nuevas para navegar, reparación por pasos y perillas que giran con el dedo."
 }

@@ -4,7 +4,7 @@
 const UNIDADES=['U-09','CMD-N'],HOY1='1942-03-16',TIPO={T:'valido',F:'desfase',D:'trampa'};
 const TRES=[{id:'MSG-01',sender:'MANDO',unit:'U-09',msg_date:HOY1,f:[16,3],radio_silence_req:false,w:'BAJAR60',k:'SOL'},{id:'MSG-02',sender:'MANDO',unit:'X-99',msg_date:'1942-03-19',f:[19,3],radio_silence_req:false,w:'VIRAR',k:'MAR'},{id:'MSG-03',sender:'MANDO',unit:'CMD-N',msg_date:HOY1,f:[16,3],radio_silence_req:true,w:'HABLAR',k:'RED'}];
 // Fecha o unidad que no cuadra: FALSE. Pide silencio de radio: DENIED. Lo demás: TRUE
-const debeDe=m=>m.unit?!UNIDADES.includes(m.unit)||m.msg_date!=HOY1?'F':m.radio_silence_req?'D':'T':DEBE[m.tipo];
+const debeDe=m=>m.unit?!UNIDADES.includes(m.unit)||m.msg_date!=(m.hoy||HOY1)?'F':m.radio_silence_req?'D':'T':DEBE[m.tipo];
 const BIEN1={T:[-5,5,0],F:[-5,0,-5],D:[-5,-5,-5]};
 // Un turno completo sin tocar la partida: qué debía ser, cuánto cambia y si golpea. stamp: TRUE_ECHO, FALSE_ECHO o DENIED (o su inicial)
 function evaluateTurn(msg,stamp,state){const s=stamp[0],debe=debeDe(msg),ok=s==debe,d=msg.unit?ok?BIEN1[debe]:[-10,debe=='T'?-10:0,15]:EFECTO[msg.tipo][s],n={};['energia','moral','alerta'].forEach((k,i)=>n[k]=Math.max(0,Math.min(100,state[k]+d[i])));return{ok,hit:!ok,debe,state:n}}

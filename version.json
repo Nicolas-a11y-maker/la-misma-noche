@@ -1,8 +1,8 @@
 {
-  "code": 18,
-  "name": "8.1",
+  "code": 19,
+  "name": "9.0",
   "appMinima": 1,
-  "zip": "versiones/juego-18.zip",
-  "sha256": "c54f3ef96759a65309109846da34fcd81b07195529b92d97b7fd3c79d18d4983",
-  "notas": "Prueba de la cabina en 3D, intro arreglada y textos del sello al momento"
+  "zip": "versiones/juego-19.zip",
+  "sha256": "8600d5f21f4b55e77993098b5684f5ecd2b7e22e9e898d7c5524d40843def766",
+  "notas": "La campaña entera en 3D y en primera persona: base, muelle, seis misiones, torpedos y periscopio. La 2D sigue en el menú."
 }

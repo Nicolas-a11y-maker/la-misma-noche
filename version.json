@@ -1,8 +1,8 @@
 {
-  "code": 10,
-  "name": "4.0",
+  "code": 11,
+  "name": "4.1",
   "appMinima": 1,
-  "zip": "versiones/juego-10.zip",
-  "sha256": "2d9cea4ab5bf2505b4ea0db7770d96d8c3b4c0dd26ae135fac902aed05bc1bdf",
-  "notas": "Ahora caminas por el submarino: torpedos, timón, maquinaria, base y tripulación que se cansa."
+  "zip": "versiones/juego-11.zip",
+  "sha256": "cbddaef3e8f1aea179791c3e81a64e4569754187f9468eef9667fafad7b3269d",
+  "notas": "Radio de verdad con botones y perillas. Teclado normal y arreglos del segundo día."
 }

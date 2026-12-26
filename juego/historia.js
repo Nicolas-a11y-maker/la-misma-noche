@@ -1,0 +1,59 @@
+// La historia de Medina, la foto de Abril, el diario, la entrada y el menú. Usa lo que definen los demás archivos
+
+/* ---------- La foto: cambia según lo que has sellado ---------- */
+// 0 entera, 1 doblada, 2 rota y mojada, 3 quemada (hundiste un barco hospital)
+function foto(log=S.log,b=S.b){if(b?.hos)return 3;return Math.min(2,(log||[]).filter(l=>l.s!=DEBE[l.t]).length)}
+const FOTOS=['Abril y yo, antes de todo esto. Atrás dice: «Vuelve».','La doblé sin darme cuenta. Atrás dice: «Vuelve».','Se mojó y se partió. Ya casi no se lee atrás.','La quemé yo. Queda la mitad de Abril.'];
+let FL={};function fotoL(e){return FL[e+traje.join()]??=(FL={[e+traje.join()]:layer(132,92,()=>{R(0,0,132,92,'#e8dcc0');R(5,5,122,74,'#b8a078');for(let i=0;i<74;i+=2)R(5,5+i,122,2,mezcla('#d8c49a','#a88c62',i/74));for(let i=0;i<122;i+=2)R(5+i,50+Math.sin(i*.11)*3,2,1,'#8a7048');P([[78,52],[84,42],[116,40],[122,52]],'#8a7048');R(98,30,2,12,'#8a7048');
+  const v=layer(132,130,()=>{figura(46,96,1,'yo','firme','calma',5);figura(84,96,-1,'ABRIL','firme','calma',9)}),s=layer(132,92,()=>{g.beginPath();g.rect(5,5,122,74);g.clip();g.drawImage(v,0,0);g.globalCompositeOperation='source-atop';g.globalAlpha=.55;R(0,0,132,92,'#b08a58')});g.drawImage(s,0,0);
+  txt('ABRIL Y MEDINA',24,82,'#7a6040');for(const[x,y]of[[0,0],[118,0],[0,78],[118,78]])P([[x,y],[x+14,y],[x+(x?14:0),y+14]],x?'#d0c2a0':'#d0c2a0');
+  if(e==1||e==2){Li(66,0,64,92,'#8a7a58');Li(67,0,65,92,'#fff6dc');P([[118,0],[132,0],[132,16]],'#a8987a')}
+  if(e==2){g.globalCompositeOperation='destination-out';for(let y=0;y<92;y++)R(64+rnd(y>>2)*7,y,4,1,'#000');g.globalCompositeOperation='source-atop';g.globalAlpha=.45;for(const[x,y,r]of[[30,70,20],[104,24,16],[90,84,18]]){O(x,y,r,'#5a6a7a');O(x,y,r-2,'#c0b490')}g.globalAlpha=1;g.globalCompositeOperation='source-over'}
+  if(e==3){g.globalCompositeOperation='destination-out';for(let y=0;y<92;y++)R(88+Math.sin(y*.13)*9+rnd(y>>1)*5,y,60,1,'#000');g.globalCompositeOperation='source-atop';for(let y=0;y<92;y++)R(76+Math.sin(y*.13)*9+rnd(y>>1)*5,y,16,1,y%2?'#1a1014':'#4a2a1c');g.globalCompositeOperation='source-over'}})})[e+traje.join()]}
+function fotito(x,y,e,k=.24){C.imageSmoothingEnabled=true;C.drawImage(fotoL(e),Math.round(x),Math.round(y),132*k|0,92*k|0);C.imageSmoothingEnabled=false}
+// mientras se lee una ficha o el diario, la foto se ve grande sobre la mesa
+function drawRetrato(){C.globalAlpha=.72;R(0,0,W,H,'#05040c');C.globalAlpha=1;const k=desk.land?Math.min(1.5,(W*.44)/140):1.2,w=132*k|0,h=92*k|0,x=desk.land?Math.max(8,(W*.25-w/2)|0):(W-w)>>1,y=desk.land?(H-h)>>1:Math.max(BANDA+8,(H*.24-h/2)|0);C.save();C.translate(x+w/2,y+h/2);C.rotate(calm?-.04:-.04+Math.sin(T*.7)*.006);R(-w/2+4,-h/2+6,w,h,'#00000080');C.drawImage(fotoL(foto()),-w/2,-h/2,w,h);C.restore();C.globalCompositeOperation='lighter';glow(x+w/2,y,130,'#7a5028',.6);C.globalCompositeOperation='source-over'}
+function fichaMia(){habla(ENTRADA[1].dice);cuadro('Medina, radio','Hace un año sellaste una orden falsa. Murieron 41. Te mandaron al 227. Tu hermana Abril cura heridos en el convoy.',[['Guardar la foto',()=>{snd.papel()}]]);S.ret=1}
+// Al cerrar cada misión: una línea. [si sellaste bien, si no]
+const DIARIO=[['Abril iba en ese convoy. Llegó.','Abril iba en ese convoy. La sacaron del agua.'],['Carta de Abril: «Dudas de todo. Sigue así».','Volví a sellar sin mirar bien. Como hace un año.'],['Abril pasó la noche con los quemados de la ciudad.','Abril pregunta quién firmó la orden. No le contesté.'],['El 088 me había pedido como radio. Dije que no.','Sueño con los 41. Anoche conté más.'],['El barco hospital pasó. Abril hizo señas con una lámpara.','El barco hospital llegó con un hueco. Abril no escribe.'],['Ya nadie a bordo pregunta por los 41.','LEIVA leyó mi expediente. Ahora todos saben.']];
+function diario(){const l=S.log.at(-1),d=S.d-1,q=S.b.hos&&!S.b.hosv;if(q)S.b.hosv=1;pone('',0);snd.papel();cuadro('Diario de Medina',q?'Hundí un barco con cruz. No era el de Abril. No sé si eso ayuda.':(DIARIO[d]||DIARIO[0])[!l||l.s==DEBE[l.t]?0:1],[['Siguiente misión',()=>amanece()]]);S.ret=1}
+const EPILOGO=id=>['END_HUNDIDO','END_APAGON'].includes(id)?'A Abril le mandaron tu gorra en una caja.':['END_RELEVADO','END_COMPROMISED'].includes(id)?'Abril recibió una carta sin remitente. La letra no era tuya.':['Abril esperaba en el muelle. Le devolviste la foto.','Abril esperaba en el muelle. Vio la foto doblada y no preguntó.','Abril esperaba en el muelle. No dijo nada.','Abril esperaba en el muelle. Pasaste de largo.'][foto()];
+
+/* ---------- El menú: el escritorio apagado del 227 ---------- */
+let intro=null,MN=null,fotoM=0;
+const guardada=()=>{const v=leeL(KEY,null);return v&&Array.isArray(v.log)?foto(v.log.filter(l=>l),v.b):0};
+const MESAY=()=>Math.round(H*(desk.land?.6:.56));
+function pintaMesaM(){const y=MESAY();
+ // pared de acero con la ventana recortada
+ R(0,0,W,H,'#1c1a26');for(let i=0;i<y;i+=3)R(0,i,W,3,mezcla('#2a2836','#14121c',i/y));for(let x=20;x<W;x+=74){R(x,0,1,y,'#0d0b14');R(x+1,0,1,y,'#3a3848');for(let j=10;j<y;j+=16)R(x+5,j,2,2,'#4a4858')}tubo(0,4,W,'#6a4a30',5);
+ const[a,b,w,h]=VENT();R(a-7,b-7,w+14,h+14,K);R(a-6,b-6,w+12,h+12,'#4c5662');R(a-6,b-6,w+12,2,'#8a9aa6');R(a-2,b-2,w+4,h+4,K);for(let i=0;i<w;i+=26){O(a+i+6,b-4,1.5,'#a9b8be');O(a+i+6,b+h+3,1.5,'#7a8892')}g.clearRect(a,b,w,h);
+ // mesa de madera
+ R(0,y,W,H,K);R(0,y+1,W,3,'#8a5c34');for(let i=y+4;i<H;i+=2)R(0,i,W,2,mezcla('#5a3a24','#2a1a14',(i-y)/(H-y)));for(let i=0;i<W/3;i++){const X=rnd(i)*W,Y=y+5+rnd(i+9)*(H-y);R(X,Y,8+rnd(i+4)*30,1,i%2?'#6a4528':'#3a2418')}for(let j=1;j<4;j++)R(0,y+j*(H-y)/4,W,1,'#1c100c')}
+const VENT=()=>{const y=MESAY();return desk.land?[Math.round(W*.43),14,Math.round(W*.5),y-26]:[14,Math.round(H*.2),W-28,Math.round(H*.3)]};
+function drawMenu(dy=0,vela=1){if(!MN||MN.width!=W||MN.height!=H)MN=layer(W,H,pintaMesaM);const y=MESAY(),[a,b,w,h]=VENT(),A=b+h*.76;C.save();C.translate(0,dy);
+ // afuera: el muelle de noche
+ C.save();C.beginPath();C.rect(a,b,w,h);C.clip();for(let i=0;i<h;i+=2)R(a,b+i,w,2,mezcla('#141230','#4a3a6a',i/h));for(let i=0;i<9;i++)R(a+i*w/8-rnd(i)*20,A-14-rnd(i+3)*26,18+rnd(i+6)*26,50,'#0f0d20');for(let i=0;i<9;i++)if(rnd(i+(T*.4|0)*3)<.8)R(a+i*w/8+4,A-10-rnd(i+3)*14,2,2,'#c9843f');
+ {const X=a+w*.86;R(X,b,5,h,'#0a0a14');R(X-w*.3,b+10,w*.3,4,'#0a0a14');Li(X-w*.26,b+14,X-w*.26,b+34+Math.sin(T*.6)*2,'#0a0a14')}
+ const l=Math.min(150,w*.4);buque(a+w*.46,A+Math.sin(T*.8)*1.6,l,'227','#26484a','#4a7672');{const X=a+w*.46+l*.02,on=T%2.2<.25;if(on){C.globalCompositeOperation='lighter';glow(X+2,A-100,30,'#ff4a4a',1);C.globalCompositeOperation='source-over'}R(X,A-101,4,4,on?'#ffb0a0':'#5a1428')}
+ for(let i=A;i<b+h;i+=2)R(a,i,w,2,mezcla('#1c2450','#0d0f26',(i-A)/(b+h-A)));for(let i=0;i<30;i++)R(a+mod(rnd(i)*w+T*(i%2?4:-5),w),A+2+rnd(i+9)*h*.22,4+rnd(i)*12,1,i%4?'#3a4688':'#c9843f');NIEBLA(a,A-20,w,.13);
+ C.globalAlpha=.45;for(let i=0;i<w/5;i++){const u=(T*(1.4+rnd(i))+rnd(i+5))%1;R(a+rnd(i+20)*(w+40)-u*24,b+u*(h+12)-8,1,7,'#a8b4e8')}C.globalAlpha=1;for(let i=0;i<12;i++){const u=(T*.13*(1+rnd(i))+rnd(i+2))%1;R(a+rnd(i+31)*w,b+u*h,2,3,'#c8d4ff60')}C.restore();
+ C.drawImage(MN,0,0);
+ // sobre la mesa: la OBSCURA apagada con su luz, la orden del día, la lámpara y la foto
+ const f=1,L=desk.land,ox=L?14:8,oy=y-34;plate(ox,oy,74,42,'#2b2430','#574858','#120c18');R(ox+5,oy+5,40,10,K);for(let j=0;j<3;j++)for(let i=0;i<7;i++){O(ox+9+i*8,oy+21+j*6,2.4,K);R(ox+8+i*8,oy+19+j*6,2,2,'#7c6877')}{const on=T%1.4<.7;O(ox+62,oy+10,4,K);O(ox+62,oy+10,3,on?'#ff5a4a':'#4a1428');if(on){C.globalCompositeOperation='lighter';glow(ox+62,oy+10,22,'#ff4a3a',.9);C.globalCompositeOperation='source-over'}}
+ const lx=L?W-24:W-40,ly=y+6;R(lx-16,ly-3,32,6,K);R(lx-15,ly-3,30,4,'#3a4a44');Li(lx,ly-3,lx-10,ly-46,'#0a0a14');Li(lx+1,ly-3,lx-9,ly-46,'#8a9a92');P([[lx-36,ly-34],[lx-26,ly-56],[lx-6,ly-56],[lx+4,ly-34]],K);P([[lx-34,ly-35],[lx-25,ly-54],[lx-7,ly-54],[lx+2,ly-35]],'#2f6a5c');P([[lx-34,ly-35],[lx-25,ly-54],[lx-21,ly-54],[lx-28,ly-35]],'#5fa08c');if(vela)R(lx-31,ly-34,30,3,'#fff0c0');
+ if(L){fotito(W*.43-52,y-20,fotoM,.32)}else fotito(92,y-18,fotoM,.3);
+ // oscuridad y el círculo de la lámpara
+ C.globalAlpha=vela?.34:.9;R(0,y-50,W,H,'#05040c');C.globalAlpha=1;if(vela){C.globalCompositeOperation='lighter';const q=T%7<.12?.6:1;glow(lx-16,ly-24,L?170:120,'#b06a20',.75*q);glow(lx-16,ly+10,60,'#ffb050',.35*q);C.globalCompositeOperation='source-over'}C.restore()}
+
+/* ---------- La entrada: negro, reloj, sonar, estática, lámpara y sello ---------- */
+const TRAMOS=[1.7,3.6,5.7,7.4,8.3];
+function abreIntro(){fotoM=guardada();let v=0;try{v=sessionStorage.getItem('noche-entrada');sessionStorage.setItem('noche-entrada',1)}catch{}if(v)return;intro={t:0};document.body.classList.add('intro');$('salta').hidden=false;if(window.NocheAndroid)snd.start()}
+function finIntro(){if(!intro)return;intro=null;$('title').firstElementChild.style.translate='';document.body.classList.remove('intro','sello');$('salta').hidden=true;pone('',0);calla();zones()}
+function pasoIntro(dt){const o=intro.t,t=intro.t+=dt,en=q=>o<q&&t>=q;if(t<TRAMOS[2]&&(t/.5|0)!=(o/.5|0))snd.clic();if(en(.9)||en(2.6)||en(4.9))snd.ping(.8);if(t>TRAMOS[0]&&t<TRAMOS[1]&&cada(.12,dt))snd.estatica(1.1-(t-TRAMOS[0])*.4);if(en(1.9))habla(ENTRADA[0].dice)&&pone(ENTRADA[0].dice,3.8);if(en(TRAMOS[1])){snd.lamp();snd.golpe?.()}if(en(TRAMOS[2])){snd.sello();snd.golpe?.();if(!calm)shake=.8;vibra([22,30,60]);document.body.classList.add('sello')}if(t>=TRAMOS[4])finIntro()}
+function drawIntro(){const t=intro.t,X=W/2,Y=H/2;R(0,0,W,H,'#030208');if(t<TRAMOS[1]){
+  // el segundero apenas se ve; después barre el osciloscopio
+  const q=t/.5|0,a=q*TAU/60*5;if(t<TRAMOS[0]){C.globalAlpha=.55;for(let i=0;i<12;i++)R(X+Math.cos(i*TAU/12)*26,Y+Math.sin(i*TAU/12)*26,1,1,'#5a4a3a');const s=Math.sin(Math.min(1,(t%.5)*12)*Math.PI)*.05;Li(X,Y,X+Math.cos(a+s)*22,Y+Math.sin(a+s)*22,'#8a6a4a');C.globalAlpha=1;const p=t-.9;if(p>0){C.globalAlpha=clamp(1-p)*.6;for(let i=0;i<70;i++){const e=i*TAU/70;R(X+Math.cos(e)*p*W*.5,Y+Math.sin(e)*p*W*.5,1,1,'#7de0a0')}C.globalAlpha=1}return}
+  const u=(t-TRAMOS[0])/(TRAMOS[1]-TRAMOS[0]),b=u*1.5%1*W;for(let x=0;x<W;x+=2){const d=mod(b-x,W)/W,v=Math.max(0,1-d*1.3),r=(rnd(x+(t*24|0)*5)-.5)*70*(1-u)+Math.sin(x*.06+t*9)*(10+u*18)*Math.exp(-(((x-X)/90)**2));C.globalAlpha=v;R(x,Y+r,2,2,'#7dffb0');C.globalAlpha=v*.25;R(x,Y+r-3,2,8,'#2f8a5c')}C.globalAlpha=1;for(let i=0;i<60*(1-u);i++)R(rnd(i+(t*30|0)*7)*W,rnd(i+3+(t*30|0)*11)*H,3+rnd(i)*20,1,'#b8c4d818');C.globalAlpha=.12;for(let y=0;y<H;y+=3)R(0,y,W,1,'#000');C.globalAlpha=1;return}
+ // la lámpara cae sobre la orden del día; el final baja al menú
+ const z=clamp((t-TRAMOS[3])/(TRAMOS[4]-TRAMOS[3])),s=z*z*(3-2*z),f=t-TRAMOS[1],on=f<.08||f>.16&&f<.24||f>.34;if(z)drawMenu((1-s)*H,1);$('title').firstElementChild.style.translate=z?`0 ${-s*H*css}px`:'';C.save();C.translate(0,-s*H);R(0,0,W,H,'#0a070c');if(on){for(let i=0;i<H;i+=3)R(0,i,W,3,mezcla('#2a1a14','#160e0c',i/H));const w=Math.min(W-20,desk.land?250:176),h=Math.min(H-26,desk.land?196:230),x=(W-w)>>1,y=(H-h)>>1;papelito(x,y,w,h,'#d8c49a');txt('ORDEN DEL DIA',x+12,y+12,INK);txt('SUB 227',x+w-54,y+12,'#8f4354');R(x+12,y+23,w-24,1,INK);for(let i=0;i<(h-60)/9;i++)R(x+12,y+32+i*9,(w-30)*(.55+rnd(i)*.45),2,'#8a7558');R(x+12,y+h-18,60,1,INK);C.globalCompositeOperation='multiply';const q=C.createRadialGradient(X,Y-20,20,X,Y,Math.max(W,H)*.5);q.addColorStop(0,'#ffd9a0');q.addColorStop(.5,'#9a6a3a');q.addColorStop(1,'#0a0608');C.fillStyle=q;C.fillRect(0,0,W,H);C.globalCompositeOperation='source-over';
+  if(t>TRAMOS[2]){const u=t-TRAMOS[2];for(let i=0;i<14;i++){const e=rnd(i)*TAU,d=30+rnd(i+4)*70*Math.min(1,u*8);R(X+Math.cos(e)*d*1.5,Y+Math.sin(e)*d*.6,1+rnd(i)*2,1+rnd(i+1)*2,'#8f1c30')}for(let i=0;i<5;i++)R(X-80+i*38+rnd(i)*12,Y+22,1,Math.min(16+rnd(i)*14,u*18),'#8f1c30')}}C.restore()}

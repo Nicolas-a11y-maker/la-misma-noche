@@ -1,8 +1,8 @@
 {
-  "code": 7,
-  "name": "3.1",
+  "code": 8,
+  "name": "3.2",
   "appMinima": 1,
-  "zip": "versiones/juego-7.zip",
-  "sha256": "8c4e34e2d71e174e2682d269b93541488dea5815275e2e7f787984cbe71df446",
-  "notas": "Siete días, cables, visor, papel roto, un traidor a bordo, ocho finales y modo infinito."
+  "zip": "versiones/juego-8.zip",
+  "sha256": "f1939365d4550d1ffdc569cdd43e9efab17fcdf79d5f6bc95ff80721b4ff7464",
+  "notas": "Voces con acento ruso, tecla para borrar letras y sonidos que sí se oyen en el teléfono."
 }

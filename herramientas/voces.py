@@ -1,6 +1,23 @@
 # Lee {frase:quien} por la entrada y devuelve {frase:[segundos, ogg en base64]}. Lo llama voces-grabar.js
-import sys,json,subprocess,base64,zlib,numpy as np,sherpa_onnx as so
+import re,sys,json,subprocess,base64,zlib,numpy as np,sherpa_onnx as so
 K=sys.argv[1].rstrip('/')+'/'
+# Español escrito con letras rusas: el modelo lo lee como lo leería alguien de allá
+SONIDOS=[('ch','ч'),('lla','я'),('llo','ё'),('lle','йэ'),('llu','ю'),('ll','й'),('ñ','нь'),('qu','к'),('gue','гэ'),('gui','ги'),('ge','хэ'),('gé','хэ́'),('gi','хи'),('gí','хи́'),('ce','сэ'),('ci','си'),('cé','сэ́'),('cí','си́'),('cu','ку'),('ya','я'),('yo','ё'),('ye','йэ'),('yu','ю'),('h','')]
+LETRAS={**dict(zip('abcdefgijklmnoprstuvwyz','абкдэфгихклмнопрстуввйс')),'x':'кс','ü':'у','á':'а́','é':'э́','í':'и́','ó':'о́','ú':'у́'}
+def acento(p): # marca la sílaba fuerte, como dicta el español
+    if re.search('[áéíóú]',p): return p
+    q=re.sub(r'(?<=q)u|(?<=g)u(?=[ei])','_',p);n=[m.start(m.lastgroup) for m in re.finditer(r'[iu]?(?P<a>[aeo])[iuy]?|(?P<b>[iu])',q)]
+    if len(n)<2: return p
+    i=n[-2] if p[-1] in 'aeiouns' else n[-1];return p[:i]+'áéíóú'['aeiou'.index(p[i])]+p[i+1:]
+# estas se entienden mejor sin marcar la sílaba
+SUELTAS=('Dos dos siete, aquí','Quietos.','Aquí Mando. No','Mando al dos','Obedeciste')
+def ruso(t):
+    tono=not t.startswith(SUELTAS)
+    for a,b in {'227':'dos dos siete','1942':'mil novecientos cuarenta y dos'}.items(): t=t.replace(a,b)
+    t=re.sub('[«»¡¿]','',t.lower());t=re.sub(r'\by\b','i',t)
+    if tono: t=re.sub(r'[a-zñáéíóúü]+',lambda m:acento(m[0]),t)
+    for a,b in SONIDOS: t=t.replace(a,b)
+    return ''.join(LETRAS.get(c,c) for c in t)
 QUIEN=dict(n=(9,.86,''),e=(6,.82,''),c=(1,.95,',highpass=f=420,lowpass=f=3000')) # escenas, Elías y la central por teléfono
 RADIO=',highpass=f=480,lowpass=f=2600,acrusher=bits=7:mix=.4,acompressor=threshold=-28dB:ratio=8:attack=3:release=60'
 # r: radio, s: radio que se corta, u: gritos en cubierta con mar y viento. 0-4 mujeres, 5-9 hombres
@@ -21,8 +38,8 @@ c=so.OfflineTtsConfig(model=so.OfflineTtsModelConfig(supertonic=so.OfflineTtsSup
 M=so.OfflineTts(c)
 CADENA='highpass=f=60,equalizer=f=170:t=q:w=1:g=1.5,equalizer=f=3000:t=q:w=1.2:g=1.5,acompressor=threshold=-22dB:ratio=2.2:attack=12:release=180'
 def graba(t,q):
-    sid,vel,extra=QUIEN[q];g=so.GenerationConfig();g.sid=sid;g.speed=vel;g.num_steps=20;g.extra={'lang':'es'}
-    a=M.generate(t,g);r=a.sample_rate;x=np.array(a.samples,np.float32)
+    sid,vel,extra=QUIEN[q];g=so.GenerationConfig();g.sid=sid;g.speed=vel;g.num_steps=20;g.extra={'lang':'ru'}
+    a=M.generate(ruso(t),g);r=a.sample_rate;x=np.array(a.samples,np.float32)
     x=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-f','f32le','-ar',str(r),'-ac','1','-i','-','-af',CADENA+extra,'-f','f32le','-'],input=x.tobytes(),capture_output=True,check=True).stdout,np.float32)
     s=np.flatnonzero(abs(x)>.012);x=x[max(0,s[0]-r//30):s[-1]+r//8].copy();x*=.1/np.sqrt((x[abs(x)>.01]**2).mean());x=ambiente(x,r,q,t).astype(np.float32);p=abs(x).max();assert .1<p<9,t;x*=min(1,.93/p)
     n=r//60;x[:n]*=np.linspace(0,1,n);n=r//12;x[-n:]*=np.linspace(1,0,n)

@@ -1,8 +1,8 @@
 {
-  "code": 19,
-  "name": "9.0",
+  "code": 20,
+  "name": "10.0",
   "appMinima": 1,
-  "zip": "versiones/juego-19.zip",
-  "sha256": "8600d5f21f4b55e77993098b5684f5ecd2b7e22e9e898d7c5524d40843def766",
-  "notas": "La campaña entera en 3D y en primera persona: base, muelle, seis misiones, torpedos y periscopio. La 2D sigue en el menú."
+  "zip": "versiones/juego-20.zip",
+  "sha256": "f10cdd83651898d93d7b31cc8d689bf6e7391d23b9d0d6b50ac684e25e4658a4",
+  "notas": "Ya no queda nada en 2D. Mesas reales: papeles que levantas y giras, fichas que mueves, sello con peso, lámpara y desgaste. Gente nueva, finales con sus escenas y sonido que viene de cada sitio."
 }

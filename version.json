@@ -1,8 +1,8 @@
 {
-  "code": 9,
-  "name": "3.3",
+  "code": 10,
+  "name": "4.0",
   "appMinima": 1,
-  "zip": "versiones/juego-9.zip",
-  "sha256": "c0ec03263bc92df913a7a7cce00d12b49a2e47e450c1d6da3ea81b4fdaa54709",
-  "notas": "Tutorial, volumen por partes, tres mensajes por día y teclado arreglado."
+  "zip": "versiones/juego-10.zip",
+  "sha256": "2d9cea4ab5bf2505b4ea0db7770d96d8c3b4c0dd26ae135fac902aed05bc1bdf",
+  "notas": "Ahora caminas por el submarino: torpedos, timón, maquinaria, base y tripulación que se cansa."
 }

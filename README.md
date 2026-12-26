@@ -1,12 +1,13 @@
 # La misma noche
 
-Juego de misterio en pixel art. Llevas la radio del SUB 227: descifras en la máquina OBSCURA M3, limpias y recortas papeles, cruzas fecha, código y foto, y sellas cada orden: TRUE ECHO, FALSE ECHO o DENIED. Son siete días de tres mensajes: cada uno trae algo nuevo y a veces una directiva que choca con la verdad. Hay ocho finales y un modo infinito. La primera vez abre un tutorial, y el volumen se ajusta por partes.
+Juego de misterio en pixel art. Llevas la radio del SUB 227: descifras en la máquina OBSCURA M3, limpias y recortas papeles, cruzas fecha, código y foto, y sellas cada orden: TRUE ECHO, FALSE ECHO o DENIED. Son siete días: caminas por el submarino hasta donde te llaman (radio, timón, artillería, maquinaria), hundes barcos, apagas fuegos, arreglas y mejoras máquinas y vuelves a la base. Cada día trae algo nuevo y a veces una directiva que choca con la verdad. Hay ocho finales y un modo infinito. La primera vez abre un tutorial, y el volumen se ajusta por partes.
 
 **Instalar en Android:** descarga [LaMismaNoche.apk](https://raw.githubusercontent.com/Nicolas-a11y-maker/la-misma-noche/main/LaMismaNoche.apk) y ábrelo. Después el juego se actualiza desde su propio menú, sin perder la partida. Este repositorio debe seguir siendo público para que eso funcione.
 
 | Archivo | Qué es |
 |---|---|
 | `juego/index.html` | Todo el juego: reglas, dibujos, escenas y sonidos |
+| `juego/nave.js` | El submarino por dentro: caminar, puestos, tripulación, torpedos, viaje y base |
 | `juego/voces.js` | Las voces grabadas. Si cambias un texto narrado: `node herramientas/voces-grabar.js` |
 | `juego/version.js` | El número de versión |
 | `android/` | La app que muestra el juego y baja las versiones nuevas |
